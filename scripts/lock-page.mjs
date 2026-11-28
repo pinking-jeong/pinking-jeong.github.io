@@ -6,6 +6,8 @@
         node scripts/lock-page.mjs password <slug>              ← 직접 정한다(화면에 보이지 않게 두 번 묻는다)
       → ~/.config/pinking-archive/<slug>.pw (본인만 읽기)에 저장한다. 이 저장소에는 들어가지 않는다.
         이미 있으면 덮어쓰지 않는다(바꾸려면 --force).
+        16자보다 짧은 비밀번호(예: 숫자 여덟 자리)로 가볍게 잠그려면 password 와 build 에 --short 를 붙인다.
+        이때는 '아는 사람만 들어오는 문' 정도다 — 암호문을 내려받은 사람이 가능한 조합을 모두 시도해 볼 수 있다.
    2) 잠근 쪽 만들기:
         node scripts/lock-page.mjs build <자료.html> <slug> --title "제목" --note "제목 아래 한 줄"
       → locked/<slug>.<해시>.bin (암호문)과 <slug>.html (비밀번호 칸이 있는 쪽)을 만든다.
@@ -33,6 +35,7 @@ const LOCKED_DIR = "locked";
 const FORMAT = "pinking-lock/v1";   // assets/lock.js 의 FORMAT 과 같아야 한다
 const ITERATIONS = 3_000_000;
 const MIN_PASSWORD = 16;
+const MIN_SHORT_PASSWORD = 4;   // --short 로 허락했을 때의 하한
 const SALT_BYTES = 16, IV_BYTES = 12;
 const SLUG = /^[a-z0-9][a-z0-9-]{1,40}$/;
 const TEMPLATE_PAGE = "works.html";   // 머리말(글꼴·스타일·스크립트)을 이 쪽에서 가져와 다른 쪽과 늘 같게 둔다
@@ -46,12 +49,16 @@ const fail = message => { throw new Error(message); };
 const secretPath = slug => join(SECRET_DIR, `${slug}.pw`);
 const checkSlug = slug => SLUG.test(slug || "") ? slug : fail(`slug 는 영문 소문자·숫자·하이픈으로 2~41자: ${JSON.stringify(slug)}`);
 
-/* 비밀번호 다듬기: 조합 방식을 하나로(NFC) 맞추고, 너무 짧으면 받지 않는다(길다고 안전한 것은 아니다 — 맨 위 설명). */
-export function cleanPassword(raw) {
+/* 비밀번호 다듬기: 조합 방식을 하나로(NFC) 맞추고, 너무 짧으면 받지 않는다(길다고 안전한 것은 아니다 — 맨 위 설명).
+   allowShort: 주인이 가벼운 잠금을 골랐을 때만 16자 미만을 받는다. */
+export function cleanPassword(raw, { allowShort = false } = {}) {
   const password = String(raw).replace(/\r?\n$/, "").normalize("NFC");
-  if ([...password].length < MIN_PASSWORD) fail(`비밀번호가 너무 짧다(${MIN_PASSWORD}자 이상). 암호문이 공개되므로 --generate 로 만들거나 무작위 낱말 여섯 개 이상을 쓴다.`);
+  const length = [...password].length;
+  if (allowShort && length < MIN_SHORT_PASSWORD) fail(`비밀번호가 너무 짧다(--short 를 붙여도 ${MIN_SHORT_PASSWORD}자 이상).`);
+  if (!allowShort && length < MIN_PASSWORD) fail(`비밀번호가 너무 짧다(${MIN_PASSWORD}자 이상). 암호문이 공개되므로 --generate 로 만들거나 무작위 낱말 여섯 개 이상을 쓴다. 가벼운 잠금으로 충분하면 --short 를 붙인다.`);
   return password;
 }
+const isShort = password => [...password].length < MIN_PASSWORD;
 
 /* 무작위 비밀번호: 5자씩 네 묶음(예: abcde-fghjk-mnpqr-stuvw). 묶음 사이의 줄표도 비밀번호의 일부다. */
 export function generatePassword() {
@@ -129,7 +136,7 @@ function everCommitted(site, slug) {
 }
 
 /* build: 원본을 읽어 암호문과 잠근 쪽을 쓴다. 쓰기 전에 브라우저와 같은 코드로 풀어 원본과 같은지 확인한다. */
-export async function build({ source, slug, title, note, site = SITE, password }) {
+export async function build({ source, slug, title, note, site = SITE, password, allowShort = false }) {
   checkSlug(slug);
   if (!title) fail("--title 이 필요하다");
   if (!existsSync(source)) fail(`원본이 없다: ${source}`);
@@ -138,7 +145,7 @@ export async function build({ source, slug, title, note, site = SITE, password }
   if (existsSync(pagePath) && !readFileSync(pagePath, "utf8").includes(LOCK_MARK)) fail(`${slug}.html 은 이 도구가 만든 쪽이 아니다 — 덮어쓰지 않는다. 다른 slug 를 쓴다.`);
   const html = readFileSync(source, "utf8");
   if (!/<html[\s>]/i.test(html)) fail("HTML 문서가 아니다(<html> 이 없음)");
-  const clean = cleanPassword(password);
+  const clean = cleanPassword(password, { allowShort });
   const { cipher, params } = await lock(html, clean);
   if (await unlock(clean, cipher, params) !== html) fail("풀어 본 결과가 원본과 다르다 — 쓰지 않고 멈춘다");
   const digest = Buffer.from(await crypto.subtle.digest("SHA-256", cipher)).toString("hex").slice(0, 10);
@@ -153,7 +160,7 @@ export async function build({ source, slug, title, note, site = SITE, password }
   writeFileSync(`${pagePath}.part`, page);
   renameSync(`${pagePath}.part`, pagePath);
   stale.forEach(f => rmSync(join(folder, f)));
-  return { page: `${slug}.html`, bin: `${LOCKED_DIR}/${name}`, plainBytes: Buffer.byteLength(html), cipherBytes: cipher.length, removed: stale, republished };
+  return { page: `${slug}.html`, bin: `${LOCKED_DIR}/${name}`, plainBytes: Buffer.byteLength(html), cipherBytes: cipher.length, removed: stale, republished, short: isShort(clean) };
 }
 
 /* 터미널 글쇠 입력을 지금까지 친 글자에 반영한다. 방향키 같은 제어 글쇠는 버린다(비밀번호에 섞여 들어가지 않게). */
@@ -198,18 +205,19 @@ function refuseOverwrite(file, force) {
 }
 
 /* 비밀번호를 본인만 읽는 파일로 저장한다(임시 파일에 쓴 뒤 바꿔치기, 폴더·파일 권한은 매번 다시 건다). */
-export function savePassword(slug, password, { dir = SECRET_DIR, force = false } = {}) {
+export function savePassword(slug, password, { dir = SECRET_DIR, force = false, allowShort = false } = {}) {
   const file = join(dir, `${checkSlug(slug)}.pw`);
   refuseOverwrite(file, force);
+  const clean = cleanPassword(password, { allowShort });   // 받지 못할 비밀번호면 폴더를 건드리기 전에 멈춘다
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   chmodSync(dir, 0o700);
-  writeFileSync(`${file}.tmp`, cleanPassword(password), { mode: 0o600 });
+  writeFileSync(`${file}.tmp`, clean, { mode: 0o600 });
   chmodSync(`${file}.tmp`, 0o600);
   renameSync(`${file}.tmp`, file);
   return file;
 }
 
-async function setPassword(slug, { generate, force }) {
+async function setPassword(slug, { generate, force, short: allowShort = false }) {
   checkSlug(slug);
   refuseOverwrite(secretPath(slug), force);   // 묻기 전에 먼저 확인한다
   if (generate) {
@@ -219,13 +227,14 @@ async function setPassword(slug, { generate, force }) {
     return;
   }
   console.log("사람이 떠올린 문구는 길어도 뚫릴 수 있습니다. 서로 관계없는 낱말 여섯 개 이상을 무작위로 고르거나, --generate 를 쓰는 편이 안전합니다.");
-  const first = cleanPassword(await askHidden(`'${slug}' 을(를) 열 비밀번호(${MIN_PASSWORD}자 이상, 화면에 보이지 않습니다): `));
-  if (cleanPassword(await askHidden("한 번 더: ")) !== first) fail("두 번 넣은 것이 서로 다르다 — 저장하지 않았다");
-  const file = savePassword(slug, first, { force });
+  const least = allowShort ? MIN_SHORT_PASSWORD : MIN_PASSWORD;
+  const first = cleanPassword(await askHidden(`'${slug}' 을(를) 열 비밀번호(${least}자 이상, 화면에 보이지 않습니다): `), { allowShort });
+  if (cleanPassword(await askHidden("한 번 더: "), { allowShort }) !== first) fail("두 번 넣은 것이 서로 다르다 — 저장하지 않았다");
+  const file = savePassword(slug, first, { force, allowShort });
   console.log(`저장했습니다: ${file} (${[...first].length}자, 본인만 읽기). 이 파일은 저장소에 올라가지 않습니다.`);
 }
 
-const FLAGS = new Set(["generate", "force"]);   // 값 없이 쓰는 선택 사항
+const FLAGS = new Set(["generate", "force", "short"]);   // 값 없이 쓰는 선택 사항
 function parseArgs(argv) {
   const out = { _: [] };
   for (let i = 0; i < argv.length; i++) {
@@ -245,12 +254,13 @@ async function main() {
     const [source, slug] = args._;
     checkSlug(slug);
     if (!existsSync(secretPath(slug))) fail(`비밀번호가 아직 없다. 먼저 본인 터미널에서: node scripts/lock-page.mjs password ${slug} --generate`);
-    const made = await build({ source: resolve(source || ""), slug, title: args.title, note: args.note, password: readFileSync(secretPath(slug), "utf8") });
+    const made = await build({ source: resolve(source || ""), slug, title: args.title, note: args.note, password: readFileSync(secretPath(slug), "utf8"), allowShort: args.short === true });
     console.log(`만듦: ${made.page} · ${made.bin} (원본 ${(made.plainBytes / 1e6).toFixed(2)}MB → 암호문 ${(made.cipherBytes / 1e6).toFixed(2)}MB)` + (made.removed.length ? ` · 지난 암호문 ${made.removed.length}개 지움` : ""));
+    if (made.short) console.log(`주의: ${MIN_PASSWORD}자보다 짧은 비밀번호로 잠갔다(가벼운 잠금). 암호문을 내려받은 사람이 가능한 조합을 모두 시도해 볼 수 있다.`);
     if (made.republished) console.log("주의: 이 자료의 옛 암호문이 저장소 기록에 이미 있다. 비밀번호를 바꿨더라도 옛 암호문은 옛 비밀번호로 계속 풀린다.");
     return;
   }
-  fail("쓰는 법: node scripts/lock-page.mjs password <slug> [--generate] [--force]  |  node scripts/lock-page.mjs build <자료.html> <slug> --title \"제목\" [--note \"한 줄\"]");
+  fail("쓰는 법: node scripts/lock-page.mjs password <slug> [--generate] [--short] [--force]  |  node scripts/lock-page.mjs build <자료.html> <slug> --title \"제목\" [--note \"한 줄\"] [--short]");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

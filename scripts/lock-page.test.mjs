@@ -99,6 +99,38 @@ test("비밀번호 다듬기: 끝의 줄바꿈은 떼고, 16자 미만은 받지
   assert.throws(() => cleanPassword("123456789012345\n"));
 });
 
+test("짧은 비밀번호: 따로 허락했을 때만 받고, 그래도 4자 미만은 받지 않는다", () => {
+  assert.equal(cleanPassword("12345678\n", { allowShort: true }), "12345678");
+  assert.equal(cleanPassword(PASSWORD, { allowShort: true }), PASSWORD);
+  assert.throws(() => cleanPassword("12345678"), /짧다/);
+  assert.throws(() => cleanPassword("123", { allowShort: true }), /짧다/);
+  assert.throws(() => cleanPassword("\n", { allowShort: true }), /짧다/);
+  const root = mkdtempSync(join(tmpdir(), "lock-pw-"));
+  try {
+    assert.throws(() => savePassword("sample", "12345678", { dir: root }), /짧다/);
+    const file = savePassword("sample", "12345678\n", { dir: root, allowShort: true });
+    assert.equal(readFileSync(file, "utf8"), "12345678");
+    assert.equal(mode(file), 0o600);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("build: 짧은 비밀번호는 허락했을 때만 잠그고, 잠갔다는 사실을 돌려준다", async () => {
+  const { root, site, source } = tempSite();
+  try {
+    await assert.rejects(build({ source, slug: "sample", title: "제목", site, password: "12345678" }), /짧다/);
+    assert.equal(existsSync(join(site, "sample.html")), false);
+    const made = await build({ source, slug: "sample", title: "제목", site, password: "12345678\n", allowShort: true });
+    assert.equal(made.short, true);
+    const page = readFileSync(join(site, "sample.html"), "utf8");
+    const params = { salt: /data-salt="([^"]+)"/.exec(page)[1], iv: /data-iv="([^"]+)"/.exec(page)[1], iterations: Number(/data-iterations="(\d+)"/.exec(page)[1]) };
+    assert.equal(await unlock("12345678", readFileSync(join(site, made.bin)), params), HTML);
+    await assert.rejects(unlock("12345679", readFileSync(join(site, made.bin)), params));
+    assert.equal(page.includes("12345678"), false);
+    const long = await build({ source, slug: "sample", title: "제목", site, password: PASSWORD, allowShort: true });
+    assert.equal(long.short, false);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("무작위 비밀번호: 헷갈리는 글자 없이 5자씩 네 묶음이고 매번 다르다", () => {
   const made = Array.from({ length: 50 }, generatePassword);
   for (const p of made) { assert.match(p, /^[a-hjkmnp-z2-9]{5}(-[a-hjkmnp-z2-9]{5}){3}$/); assert.equal(cleanPassword(p), p); }
