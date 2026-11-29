@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대전 맛집·명소 지도</title>
+<meta name="description" content="대전 맛집 60곳과 명소 17곳을 한 지도에서 — 구를 누르면 확대되고, 핀과 아이콘에 마우스를 올리면 그 자리에서 소개 영상이 재생됩니다.">
+<style>
+:root{
+  --land:#F9CD82; --land-hover:#FCDDA4; --side:#E3A158; --line:#FFF8EA;
+  --ink:#4A4038; --ink-soft:#8C7F72; --sky:#D3E8F8; --sky2:#E6F2FC;
+  --k:#E0533D; --c:#C23B67; --j:#2F6FB5; --w:#2E8A57; --b:#8A5CE6; --f:#6B4A2E; --sight:#3E8E7E;
+  --font:"Pretendard","Apple SD Gothic Neo","AppleSDGothicNeo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+#stage{position:fixed;inset:0}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+#land{filter:drop-shadow(0 9px 0 var(--side)) drop-shadow(0 22px 22px rgba(150,100,40,.20))}
+.dist{fill:var(--land);stroke:var(--line);stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .18s,opacity .45s;cursor:pointer}
+body.overview .dist:hover{fill:var(--land-hover)}
+body:not(.overview) .dist{cursor:default}
+.dist.off{opacity:0;pointer-events:none}
+#overlay{position:absolute;inset:0;pointer-events:none;z-index:2}
+#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+#leaders line{stroke:#8A6A4A;stroke-width:1.4;stroke-dasharray:3 3;opacity:.75}
+#leaders circle{fill:#fff;stroke:#8A6A4A;stroke-width:1.6}
+/* 제목 */
+#title{position:absolute;left:44px;top:34px;z-index:5;pointer-events:none}
+#homeLink{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;margin-bottom:14px;font:600 13px/1 var(--font);color:var(--ink);text-decoration:none;background:#fff;border-radius:999px;padding:8px 13px;box-shadow:0 2px 0 var(--side),0 6px 18px rgba(120,80,30,.14)}
+#homeLink:hover{transform:translateY(-1px)}
+#title .t1{font-size:46px;line-height:1.02;color:#A9A39C;font-weight:400;letter-spacing:-.01em}
+#title .t2{font-size:46px;line-height:1.08;color:#4F4A45;font-weight:400;letter-spacing:-.01em}
+#title .sub{margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.65;max-width:340px}
+#back{position:relative;margin-top:16px;pointer-events:auto;z-index:6;display:none;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px 9px 13px;
+  background:#fff;color:var(--ink);font:600 14px/1 var(--font);box-shadow:0 2px 0 var(--side),0 6px 18px rgba(120,80,30,.16);cursor:pointer}
+#back:hover{transform:translateY(-1px)}
+#back svg{width:16px;height:16px}
+body:not(.overview) #back{display:inline-flex}
+/* 위쪽 단추: 보기 전환 · 소리 */
+#topbar{position:absolute;right:28px;top:26px;z-index:6;display:flex;gap:10px;align-items:center}
+#layers{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 2px 0 var(--side),0 6px 18px rgba(120,80,30,.16)}
+#layers button{border:0;background:none;border-radius:999px;padding:7px 14px;font:600 13px/1 var(--font);color:var(--ink-soft);cursor:pointer}
+#layers button.on{background:#4F4A45;color:#fff}
+#sound{border:0;border-radius:999px;padding:10px 15px;background:#fff;color:var(--ink);font:600 13px/1 var(--font);box-shadow:0 2px 0 var(--side),0 6px 18px rgba(120,80,30,.16);cursor:pointer}
+#sound.on{background:#4F4A45;color:#fff}
+#sound.nudge{animation:nudge 1.2s ease-in-out 3}
+@keyframes nudge{50%{transform:scale(1.08)}}
+/* 구 이름 */
+.glabel{position:absolute;transform:translate(-50%,-50%);text-align:center;transition:opacity .3s;white-space:nowrap}
+.glabel b{display:block;font-size:17px;color:#5A4330;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.glabel span{display:inline-block;margin-top:3px;font-size:11.5px;color:#8A6A4A;background:rgba(255,255,255,.72);border-radius:999px;padding:2px 9px}
+body:not(.overview) .glabel{opacity:0}
+.dong{position:absolute;transform:translate(-50%,-50%);font-size:13px;color:#A9845C;font-weight:700;letter-spacing:.04em;opacity:0;transition:opacity .35s;white-space:nowrap}
+body.deep .dong{opacity:.9}
+/* 맛집 핀 */
+.pin{position:absolute;width:30px;height:40px;margin:-40px 0 0 -15px;border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;
+  transform-origin:50% 100%;transition:transform .16s ease, opacity .3s;filter:drop-shadow(0 3px 2px rgba(80,50,20,.30))}
+.pin svg{width:30px;height:40px;display:block}
+.pin:hover,.pin:focus-visible,.pin.on{transform:scale(1.22);z-index:3;outline:none}
+.pin.drop{animation:drop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{transform:translateY(-26px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.cluster{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #fff;background:#4A3A2E;color:#fff;
+  font:700 15px/34px var(--font);text-align:center;cursor:zoom-in;pointer-events:auto;box-shadow:0 3px 0 rgba(0,0,0,.12),0 6px 14px rgba(80,50,20,.28);transition:transform .16s}
+.cluster:hover,.cluster:focus-visible{transform:scale(1.12);outline:none}
+.cluster i{position:absolute;inset:-7px;pointer-events:none;border-radius:50%;border:2px dashed rgba(74,58,46,.35);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 명소 아이콘 */
+.lm{position:absolute;left:0;top:0;border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transition:opacity .35s}
+.lm img{display:block;width:var(--s,50px);height:var(--s,50px);object-fit:contain;filter:drop-shadow(0 4px 3px rgba(110,70,25,.28));transition:transform .18s ease}
+body.overview .lm .nm{display:none}
+.lm .nm{margin-top:-2px;font-size:12px;font-weight:700;color:#1F5A4F;white-space:nowrap;background:rgba(255,255,255,.88);border-radius:999px;padding:2px 8px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.lm:hover img,.lm:focus-visible img,.lm.on img{transform:scale(1.16) translateY(-3px)}
+.lm:focus-visible{outline:none}
+.lm.off{opacity:0;pointer-events:none}
+.lm.pop-in{animation:popin .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(-18px) scale(.7)}}
+.blk{opacity:0!important;pointer-events:none!important}
+body.settle .lm,body.settle .glabel{transition:left .32s ease,top .32s ease,opacity .35s}
+body.settle #leaders{animation:fadein .5s ease both}
+@keyframes fadein{from{opacity:0}}
+/* 영상 팝업 */
+#pop{position:absolute;z-index:20;width:460px;pointer-events:none;opacity:0;transform:translateY(8px) scale(.96);transform-origin:50% 100%;transition:opacity .18s,transform .18s;visibility:hidden}
+#pop.show{opacity:1;transform:none;visibility:visible}
+#pop .card{background:#fff;border-radius:16px;padding:6px;box-shadow:0 3px 0 var(--side),0 16px 40px rgba(90,60,20,.28)}
+#pop .vbox{position:relative;border-radius:11px;overflow:hidden;background:#1d1a17;aspect-ratio:16/9}
+#pop video{width:100%;height:100%;display:block;object-fit:cover}
+#pop .snd{position:absolute;right:10px;top:10px;border-radius:999px;padding:6px 11px;background:rgba(0,0,0,.55);color:#fff;font:600 12px/1 var(--font);display:none}
+#pop.muted .snd{display:block}
+#pop .bar{position:absolute;left:0;bottom:0;height:3px;background:#F2B544;width:0}
+#pop .cap{display:flex;align-items:center;gap:8px;padding:9px 6px 5px 6px;font-size:13px;color:var(--ink-soft)}
+#pop .cap b{font-size:16px;color:var(--ink)}
+#pop .chip{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:3px 8px}
+#pop .note{padding:0 6px 6px;font-size:12px;color:#A0582C}
+#pop .arrow{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg);bottom:-7px;box-shadow:3px 3px 0 var(--side)}
+#pop.below{transform-origin:50% 0}
+#pop.below .arrow{bottom:auto;top:-7px;box-shadow:none}
+/* 범례·안내·출처 */
+#legend{position:absolute;left:44px;bottom:34px;z-index:5;background:rgba(255,255,255,.92);border-radius:16px;padding:14px 16px 12px;box-shadow:0 2px 0 #F1E3CC,0 8px 24px rgba(120,80,30,.10)}
+#legend h4{margin:0 0 8px;font-size:12px;letter-spacing:.12em;color:var(--ink-soft);font-weight:700}
+#legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:6px 18px}
+#legend li{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);transition:opacity .25s}
+#legend li svg{width:14px;height:19px}
+#legend li img{width:20px;height:20px;object-fit:contain}
+#legend li em{font-style:normal;color:var(--ink-soft);font-size:12px}
+#legend li.dim{opacity:.32}
+#legend li.wide{grid-column:1 / -1;margin-top:2px;padding-top:7px;border-top:1px dashed #EADFCB}
+#hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;font-size:13px;color:var(--ink-soft);background:rgba(255,255,255,.85);border-radius:999px;padding:7px 14px;pointer-events:none;white-space:nowrap}
+#credit{position:absolute;right:22px;bottom:14px;z-index:5;font-size:11px;color:#B3A89C;text-align:right;line-height:1.5;max-width:44vw}
+.cloud{position:absolute;z-index:0;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
+.cloud i{position:absolute;border-radius:999px;background:var(--sky)}
+.cloud i+i{background:var(--sky2)}
+@keyframes float{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+@media (max-width:760px){
+  #title{left:18px;top:16px}#title .t1,#title .t2{font-size:28px}#title .sub{display:none}
+  #homeLink{margin-bottom:10px;padding:7px 11px;font-size:12px}
+  #back{margin-top:10px;padding:7px 13px 7px 10px;font-size:13px}#hint{display:none}#credit{display:none}#pop{width:min(92vw,460px)}
+  #topbar{left:12px;right:12px;top:auto;bottom:12px;justify-content:space-between}
+  #layers button{padding:7px 12px;font-size:12.5px}#sound{padding:9px 12px;font-size:12.5px}
+  #legend{left:12px;right:12px;bottom:62px;padding:8px 12px;border-radius:12px}
+  #legend h4{display:none}#legend ul{display:flex;flex-wrap:wrap;gap:4px 12px}
+  #legend li{font-size:12px;gap:4px}#legend li em{display:none}#legend li.wide{margin:0;padding:0;border:0}
+  .glabel b{font-size:14px}.glabel span{display:none}
+  .lm .nm{font-size:11px;padding:1px 6px}
+}
+</style>
+</head>
+<body class="overview">
+<div id="stage">
+  <div class="cloud" style="left:6%;top:47%;width:150px;height:44px;animation-duration:11s"><i style="left:0;top:14px;width:150px;height:30px"></i><i style="left:34px;top:0;width:84px;height:26px"></i></div>
+  <div class="cloud" style="left:63%;top:9%;width:130px;height:40px;animation-duration:9s"><i style="left:0;top:12px;width:130px;height:28px"></i><i style="left:46px;top:0;width:70px;height:24px"></i></div>
+  <div class="cloud" style="right:6%;top:58%;width:170px;height:46px;animation-duration:13s"><i style="left:0;top:16px;width:170px;height:30px"></i><i style="left:30px;top:0;width:96px;height:28px"></i></div>
+  <div class="cloud" style="left:25%;top:84%;width:110px;height:36px;animation-duration:10s"><i style="left:0;top:12px;width:110px;height:24px"></i><i style="left:28px;top:0;width:58px;height:22px"></i></div>
+  <svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="대전광역시 구별 지도"><g id="land"></g></svg>
+  <svg id="leaders" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="overlay"></div>
+  <div id="title">
+    <a id="homeLink" href="../../works.html">← 성과물</a>
+    <div class="t1">대전</div><div class="t2">맛집·명소 지도</div>
+    <div class="sub" id="sub"></div>
+    <button id="back" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><span>대전 전체</span></button>
+  </div>
+  <div id="topbar">
+    <div id="layers" role="group" aria-label="보기 전환"><button type="button" data-l="all" class="on">전체</button><button type="button" data-l="food">맛집</button><button type="button" data-l="sight">명소</button></div>
+    <button id="sound" type="button" aria-pressed="false">🔈 소리 켜기</button>
+  </div>
+  <div id="legend"><h4>지도 보기</h4><ul id="legendList"></ul></div>
+  <div id="hint"></div>
+  <div id="credit">경계: 통계청 2018 시군구 경계(southkorea-maps)를 단순화 · 위치: 다이닝코드·위키백과·네이버 블로그 지도 좌표<br>영상은 사진을 바탕으로 다시 그린 그림이며, 원본 사진 출처는 각 영상 하단에 표기</div>
+  <div id="pop" role="dialog" aria-live="polite">
+    <div class="card">
+      <div class="vbox"><video id="vid" playsinline loop preload="none"></video><span class="snd">오른쪽 위 ‘소리 켜기’를 누르면 소리가 나와요</span><div class="bar" id="bar"></div></div>
+      <div class="cap"><b id="pName"></b><span class="chip" id="pChip"></span><span id="pWhere"></span></div>
+      <div class="note" id="pNote"></div>
+    </div>
+    <div class="arrow"></div>
+  </div>
+</div>
+<script>
+const DATA = {"bbox":[29.7,54.2,1433.1,1808.1],"districts":[{"name":"동구","d":"M1230.6,485.4 L1355.0,503.4 L1363.1,551.3 L1433.1,620.0 L1406.1,638.3 L1341.3,621.8 L1277.2,679.5 L1265.8,863.5 L1168.1,946.9 L1178.9,1022.9 L1141.1,1098.5 L1161.0,1133.6 L1126.1,1181.6 L1160.3,1260.3 L1103.0,1379.9 L1132.3,1509.0 L1020.7,1593.0 L1029.5,1635.1 L987.5,1648.2 L966.6,1715.3 L913.2,1748.9 L817.5,1675.0 L825.3,1565.8 L869.0,1565.5 L911.3,1505.7 L877.4,1427.2 L838.4,1417.5 L894.4,1329.9 L840.0,1214.8 L922.4,1185.8 L933.1,1209.0 L978.0,1199.9 L896.0,1090.9 L883.3,1054.6 L847.8,998.1 L820.8,965.2 L784.3,938.0 L782.7,933.7 L806.8,917.6 L812.0,918.8 L875.8,827.5 L919.8,883.1 L1009.0,879.1 L1013.2,830.6 L946.8,715.5 L965.3,609.9 L1131.7,391.7 L1120.3,430.5 L1172.4,562.3 L1212.4,556.8 L1230.6,485.4 Z","bbox":[782.7,391.7,1433.1,1748.9],"label":[1116.0,714.1],"food":11,"sight":3},{"name":"중구","d":"M817.5,1675.0 L753.1,1648.2 L764.8,1622.3 L714.0,1539.2 L660.6,1530.4 L673.6,1374.1 L593.9,1319.2 L571.4,1248.7 L636.2,1179.1 L653.5,1052.5 L730.6,950.8 L734.8,889.8 L784.3,938.0 L820.8,965.2 L847.8,998.1 L883.3,1054.6 L896.0,1090.9 L978.0,1199.9 L933.1,1209.0 L922.4,1185.8 L840.0,1214.8 L894.4,1329.9 L838.4,1417.5 L877.4,1427.2 L911.3,1505.7 L869.0,1565.5 L825.3,1565.8 L817.5,1675.0 Z","bbox":[571.4,889.8,978.0,1675.0],"label":[769.6,1115.6],"food":22,"sight":5},{"name":"서구","d":"M686.3,769.2 L734.8,889.8 L730.6,950.8 L653.5,1052.5 L636.2,1179.1 L571.4,1248.7 L593.9,1319.2 L538.9,1374.7 L556.8,1614.9 L410.9,1808.1 L419.4,1715.9 L372.2,1699.2 L363.1,1641.2 L288.2,1555.4 L280.4,1598.4 L241.3,1591.4 L187.6,1521.2 L185.7,1466.9 L189.9,1397.0 L232.9,1363.4 L313.9,1314.9 L368.9,1179.7 L414.5,1155.0 L447.1,1066.8 L429.8,997.8 L510.2,985.9 L496.2,868.4 L604.0,768.3 L686.3,769.2 Z","bbox":[185.7,768.3,734.8,1808.1],"label":[398.5,1457.2],"food":16,"sight":2},{"name":"유성구","d":"M726.7,299.2 L670.1,378.0 L808.1,539.7 L767.7,718.9 L686.3,769.2 L604.0,768.3 L496.2,868.4 L510.2,985.9 L429.8,997.8 L447.1,1066.8 L414.5,1155.0 L368.9,1179.7 L313.9,1314.9 L232.9,1363.4 L84.1,1297.8 L29.7,1215.1 L89.0,1189.2 L88.6,1013.7 L126.1,990.8 L128.4,937.4 L175.2,916.3 L137.2,827.2 L184.0,749.7 L188.9,529.1 L253.0,481.4 L318.2,473.2 L342.6,496.7 L437.3,453.1 L531.7,300.2 L555.8,195.2 L538.5,119.2 L578.9,118.9 L645.0,54.2 L700.0,101.5 L735.8,160.4 L726.7,299.2 Z","bbox":[29.7,54.2,808.1,1363.4],"label":[389.7,692.4],"food":9,"sight":5},{"name":"대덕구","d":"M1131.7,391.7 L965.3,609.9 L946.8,715.5 L1013.2,830.6 L1009.0,879.1 L919.8,883.1 L875.8,827.5 L812.0,918.8 L806.8,917.6 L782.7,933.7 L784.3,938.0 L734.8,889.8 L686.3,769.2 L767.7,718.9 L808.1,539.7 L670.1,378.0 L726.7,299.2 L878.1,297.1 L947.4,337.1 L997.6,299.2 L1031.7,202.2 L1078.0,182.1 L1096.2,196.7 L1071.1,296.8 L1103.4,317.3 L1168.1,298.3 L1185.7,322.7 L1131.7,391.7 Z","bbox":[670.1,182.1,1185.7,938.0],"label":[908.6,456.1],"food":2,"sight":2}],"pins":[{"id":"K01","name":"진로집","cat":"한식","x":828.2,"y":1021.3,"gu":"중구","dong":"대흥동","menu":"두부두루치기 · 칼국수 · 수육","video":"media/food/K01.mp4","poster":"media/food/K01.jpg"},{"id":"K02","name":"광천식당","cat":"한식","x":823.0,"y":1006.4,"gu":"중구","dong":"선화동","menu":"두부두루치기","video":"media/food/K02.mp4","poster":"media/food/K02.jpg"},{"id":"K03","name":"신도칼국수","cat":"한식","x":856.2,"y":983.9,"gu":"동구","dong":"정동","menu":"칼국수","video":"media/food/K03.mp4","poster":"media/food/K03.jpg"},{"id":"K04","name":"오씨칼국수","cat":"한식","x":830.0,"y":931.8,"gu":"동구","dong":"삼성동","menu":"동죽 칼국수","video":"media/food/K04.mp4","poster":"media/food/K04.jpg"},{"id":"K05","name":"대선칼국수","cat":"한식","x":648.3,"y":1036.3,"gu":"서구","dong":"변동","menu":"칼국수","video":"media/food/K05.mp4","poster":"media/food/K05.jpg"},{"id":"K06","name":"사리원면옥","cat":"한식","x":836.8,"y":1020.0,"gu":"중구","dong":"대흥동","menu":"평양냉면","video":"media/food/K06.mp4","poster":"media/food/K06.jpg"},{"id":"K07","name":"숯골원냉면","cat":"한식","x":494.2,"y":664.9,"gu":"유성구","dong":"신성동","menu":"평양냉면","video":"media/food/K07.mp4","poster":"media/food/K07.jpg"},{"id":"K08","name":"태평소국밥","cat":"한식","x":697.0,"y":1016.3,"gu":"중구","dong":"태평동","menu":"소국밥","video":"media/food/K08.mp4","poster":"media/food/K08.jpg"},{"id":"K09","name":"한밭식당","cat":"한식","x":856.2,"y":992.5,"gu":"동구","dong":"중동","menu":"설렁탕","video":"media/food/K09.mp4","poster":"media/food/K09.jpg"},{"id":"K10","name":"일정","cat":"한식","x":631.3,"y":785.6,"gu":"서구","dong":"만년동","menu":"굴비정식","video":"media/food/K10.mp4","poster":"media/food/K10.jpg"},{"id":"C01","name":"영화반점","cat":"중식","x":858.7,"y":333.8,"gu":"대덕구","dong":"신탄진동","menu":"간짜장","video":"media/food/C01.mp4","poster":"media/food/C01.jpg"},{"id":"C02","name":"중국관","cat":"중식","x":879.6,"y":860.7,"gu":"동구","dong":"용전동","menu":"탕수육","video":"media/food/C02.mp4","poster":"media/food/C02.jpg"},{"id":"C03","name":"중화각","cat":"중식","x":863.3,"y":1001.7,"gu":"동구","dong":"원동","menu":"탕수육","video":"media/food/C03.mp4","poster":"media/food/C03.jpg"},{"id":"C04","name":"다해원","cat":"중식","x":868.6,"y":849.5,"gu":"동구","dong":"용전동","menu":"짬뽕","video":"media/food/C04.mp4","poster":"media/food/C04.jpg"},{"id":"C05","name":"한양반점","cat":"중식","x":665.3,"y":969.2,"gu":"서구","dong":"용문동","menu":"해물짬뽕","video":"media/food/C05.mp4","poster":"media/food/C05.jpg"},{"id":"C06","name":"갈마짬뽕","cat":"중식","x":575.5,"y":858.1,"gu":"서구","dong":"갈마동","menu":"짬뽕","video":"media/food/C06.mp4","poster":"media/food/C06.jpg"},{"id":"C07","name":"희락반점","cat":"중식","x":822.8,"y":1004.2,"gu":"중구","dong":"선화동","menu":"유니짜장","video":"media/food/C07.mp4","poster":"media/food/C07.jpg"},{"id":"C08","name":"황룡각","cat":"중식","x":766.3,"y":1027.9,"gu":"중구","dong":"용두동","menu":"탕수육","video":"media/food/C08.mp4","poster":"media/food/C08.jpg"},{"id":"C09","name":"짜이뽕","cat":"중식","x":723.8,"y":1108.9,"gu":"중구","dong":"문화동","menu":"가마솥 탕수육","video":"media/food/C09.mp4","poster":"media/food/C09.jpg"},{"id":"C10","name":"진미차이나","cat":"중식","x":689.5,"y":486.5,"gu":"유성구","dong":"관평동","menu":"탕수육","video":"media/food/C10.mp4","poster":"media/food/C10.jpg"},{"id":"J01","name":"라쿠엔","cat":"일식","x":680.1,"y":743.0,"gu":"유성구","dong":"도룡동","menu":"오마카세","video":"media/food/J01.mp4","poster":"media/food/J01.jpg"},{"id":"J02","name":"라온스시","cat":"일식","x":622.4,"y":707.5,"gu":"유성구","dong":"도룡동","menu":"스시","video":"media/food/J02.mp4","poster":"media/food/J02.jpg"},{"id":"J03","name":"스시오우","cat":"일식","x":630.0,"y":873.2,"gu":"서구","dong":"둔산동","menu":"스시 코스","video":"media/food/J03.mp4","poster":"media/food/J03.jpg"},{"id":"J04","name":"오마카세키친","cat":"일식","x":617.5,"y":865.0,"gu":"서구","dong":"둔산동","menu":"초밥","video":"media/food/J04.mp4","poster":"media/food/J04.jpg"},{"id":"J05","name":"카츠초","cat":"일식","x":710.2,"y":895.6,"gu":"서구","dong":"탄방동","menu":"히레카츠","video":"media/food/J05.mp4","poster":"media/food/J05.jpg"},{"id":"J06","name":"오사카돈카츠","cat":"일식","x":605.4,"y":985.1,"gu":"서구","dong":"내동","menu":"돈카츠","video":"media/food/J06.mp4","poster":"media/food/J06.jpg"},{"id":"J07","name":"나마미 돈카츠","cat":"일식","x":674.4,"y":476.7,"gu":"유성구","dong":"관평동","menu":"돈카츠","video":"media/food/J07.mp4","poster":"media/food/J07.jpg"},{"id":"J08","name":"스바라시","cat":"일식","x":467.2,"y":835.3,"gu":"유성구","dong":"봉명동","menu":"돈코츠라멘","video":"media/food/J08.mp4","poster":"media/food/J08.jpg"},{"id":"J09","name":"멘야네코","cat":"일식","x":847.3,"y":1013.4,"gu":"중구","dong":"은행동","menu":"라멘","video":"media/food/J09.mp4","poster":"media/food/J09.jpg"},{"id":"J10","name":"정동하나미","cat":"일식","x":872.3,"y":983.3,"gu":"동구","dong":"정동(대전역)","menu":"우동","video":"media/food/J10.mp4","poster":"media/food/J10.jpg"},{"id":"W01","name":"도프차일드키친","cat":"양식","x":830.0,"y":1026.9,"gu":"중구","dong":"대흥동","menu":"파스타","video":"media/food/W01.mp4","poster":"media/food/W01.jpg"},{"id":"W02","name":"만보우노","cat":"양식","x":592.0,"y":795.6,"gu":"서구","dong":"만년동","menu":"파스타","video":"media/food/W02.mp4","poster":"media/food/W02.jpg"},{"id":"W03","name":"애프터 글로우","cat":"양식","x":590.4,"y":878.7,"gu":"서구","dong":"갈마동","menu":"생면 파스타","video":"media/food/W03.mp4","poster":"media/food/W03.jpg"},{"id":"W04","name":"플레이트","cat":"양식","x":819.8,"y":1003.2,"gu":"중구","dong":"선화동","menu":"파스타","video":"media/food/W04.mp4","poster":"media/food/W04.jpg"},{"id":"W05","name":"파스타바이준셰프","cat":"양식","x":506.5,"y":1120.0,"gu":"서구","dong":"도안동","menu":"파스타","video":"media/food/W05.mp4","poster":"media/food/W05.jpg"},{"id":"W06","name":"라끄블루","cat":"양식","x":1181.6,"y":747.8,"gu":"동구","dong":"신하동","menu":"피자","video":"media/food/W06.mp4","poster":"media/food/W06.jpg"},{"id":"W07","name":"누오보나폴리","cat":"양식","x":506.7,"y":821.4,"gu":"유성구","dong":"봉명동","menu":"화덕피자","video":"media/food/W07.mp4","poster":"media/food/W07.jpg"},{"id":"W08","name":"피제리아 다알리","cat":"양식","x":344.2,"y":678.6,"gu":"유성구","dong":"반석동","menu":"화덕피자","video":"media/food/W08.mp4","poster":"media/food/W08.jpg"},{"id":"W09","name":"아줌마돈까스","cat":"양식","x":854.2,"y":1061.1,"gu":"중구","dong":"대사동","menu":"경양식 돈까스","video":"media/food/W09.mp4","poster":"media/food/W09.jpg"},{"id":"W10","name":"투웨이버거","cat":"양식","x":760.2,"y":990.8,"gu":"중구","dong":"목동","menu":"수제버거","video":"media/food/W10.mp4","poster":"media/food/W10.jpg"},{"id":"B01","name":"성심당 본점","cat":"베이커리","x":839.8,"y":1011.5,"gu":"중구","dong":"은행동","menu":"튀김소보로","video":"media/food/B01.mp4","poster":"media/food/B01.jpg"},{"id":"B02","name":"콜드버터베이크샵","cat":"베이커리","x":822.2,"y":1022.0,"gu":"중구","dong":"대흥동","menu":"소금빵","video":"media/food/B02.mp4","poster":"media/food/B02.jpg"},{"id":"B03","name":"몽심","cat":"베이커리","x":829.1,"y":877.3,"gu":"대덕구","dong":"오정동","menu":"마들렌","video":"media/food/B03.mp4","poster":"media/food/B03.jpg"},{"id":"B04","name":"로로네베이커리","cat":"베이커리","x":821.6,"y":1026.1,"gu":"중구","dong":"대흥동","menu":"리본 페이스트리","video":"media/food/B04.mp4","poster":"media/food/B04.jpg"},{"id":"B05","name":"정동문화사","cat":"베이커리","x":877.0,"y":1011.3,"gu":"동구","dong":"정동","menu":"휘낭시에","video":"media/food/B05.mp4","poster":"media/food/B05.jpg"},{"id":"B06","name":"빵 한모금","cat":"베이커리","x":937.7,"y":950.6,"gu":"동구","dong":"자양동","menu":"미트파이","video":"media/food/B06.mp4","poster":"media/food/B06.jpg"},{"id":"B07","name":"하레하레","cat":"베이커리","x":694.7,"y":879.5,"gu":"서구","dong":"둔산동","menu":"쌀 치즈 카스테라","video":"media/food/B07.mp4","poster":"media/food/B07.jpg"},{"id":"B08","name":"연이가 베이크샵","cat":"베이커리","x":704.2,"y":888.5,"gu":"서구","dong":"둔산동","menu":"구움과자","video":"media/food/B08.mp4","poster":"media/food/B08.jpg"},{"id":"B09","name":"다소리과자점","cat":"베이커리","x":801.7,"y":1019.1,"gu":"중구","dong":"선화동","menu":"에그타르트","video":"media/food/B09.mp4","poster":"media/food/B09.jpg"},{"id":"B10","name":"땡큐베리머치","cat":"베이커리","x":830.0,"y":1021.3,"gu":"중구","dong":"대흥동","menu":"조각 케이크","video":"media/food/B10.mp4","poster":"media/food/B10.jpg"},{"id":"F01","name":"루아르","cat":"카페","x":1326.6,"y":523.9,"gu":"동구","dong":"대청호","menu":"커피 · 디저트","video":"media/food/F01.mp4","poster":"media/food/F01.jpg"},{"id":"F02","name":"델 빠네","cat":"카페","x":707.1,"y":1282.7,"gu":"중구","dong":"침산동","menu":"페이스트리","video":"media/food/F02.mp4","poster":"media/food/F02.jpg"},{"id":"F03","name":"카페 엔앤디","cat":"카페","x":520.6,"y":1127.3,"gu":"서구","dong":"도안동","menu":"음료 · 마들렌","video":"media/food/F03.mp4","poster":"media/food/F03.jpg"},{"id":"F04","name":"커피인터뷰","cat":"카페","x":453.6,"y":806.9,"gu":"유성구","dong":"궁동","menu":"브런치","video":"media/food/F04.mp4","poster":"media/food/F04.jpg"},{"id":"F05","name":"하이드아웃","cat":"카페","x":829.9,"y":1030.0,"gu":"중구","dong":"대흥동","menu":"조각 케이크","video":"media/food/F05.mp4","poster":"media/food/F05.jpg"},{"id":"F06","name":"안도르","cat":"카페","x":822.1,"y":991.0,"gu":"중구","dong":"선화동","menu":"음료 · 와플","video":"media/food/F06.mp4","poster":"media/food/F06.jpg"},{"id":"F07","name":"알로하녹","cat":"카페","x":816.2,"y":1003.4,"gu":"중구","dong":"선화동","menu":"디저트","video":"media/food/F07.mp4","poster":"media/food/F07.jpg"},{"id":"F08","name":"어도비 하우스","cat":"카페","x":852.7,"y":1021.8,"gu":"중구","dong":"대흥동","menu":"음료 · 디저트","video":"media/food/F08.mp4","poster":"media/food/F08.jpg","note":"현재 상호는 ‘쎄그하우스’(구 어도비하우스)로 바뀌었어요."},{"id":"F09","name":"카페 오엔","cat":"카페","x":510.5,"y":1108.1,"gu":"서구","dong":"가수원동","menu":"푸딩","video":"media/food/F09.mp4","poster":"media/food/F09.jpg"},{"id":"F10","name":"하치카페","cat":"카페","x":590.9,"y":876.3,"gu":"서구","dong":"갈마동","menu":"레몬 타르트","video":"media/food/F10.mp4","poster":"media/food/F10.jpg"}],"items":[{"id":"L01","name":"한밭수목원","gu":"서구","dong":"만년동","x":661.2,"y":779.4,"icon":"media/icon/L01.png","video":"media/sight/L01.mp4","poster":"media/sight/L01.jpg"},{"id":"L02","name":"한빛탑","gu":"유성구","dong":"도룡동","x":663.7,"y":739.7,"icon":"media/icon/L02.png","video":"media/sight/L02.mp4","poster":"media/sight/L02.jpg"},{"id":"L03","name":"대전 오월드","gu":"중구","dong":"사정동","x":708.1,"y":1226.8,"icon":"media/icon/L03.png","video":"media/sight/L03.mp4","poster":"media/sight/L03.jpg"},{"id":"L04","name":"대전 한화생명볼파크","gu":"중구","dong":"부사동","x":857.9,"y":1074.4,"icon":"media/icon/L04.png","video":"media/sight/L04.mp4","poster":"media/sight/L04.jpg"},{"id":"L05","name":"대전 아쿠아리움","gu":"중구","dong":"대사동","x":811.7,"y":1108.2,"icon":"media/icon/L05.png","video":"media/sight/L05.mp4","poster":"media/sight/L05.jpg"},{"id":"L06","name":"식장산 야경","gu":"동구","dong":"낭월동","x":1076.9,"y":1169.0,"icon":"media/icon/L06.png","video":"media/sight/L06.mp4","poster":"media/sight/L06.jpg"},{"id":"L07","name":"국립중앙과학관","gu":"유성구","dong":"구성동","x":605.7,"y":746.5,"icon":"media/icon/L07.png","video":"media/sight/L07.mp4","poster":"media/sight/L07.jpg"},{"id":"L08","name":"대전신세계 Art & Science","gu":"유성구","dong":"도룡동","x":636.7,"y":748.3,"icon":"media/icon/L08.png","video":"media/sight/L08.mp4","poster":"media/sight/L08.jpg"},{"id":"L09","name":"계룡산 국립공원(수통골)","gu":"유성구","dong":"덕명동","x":218.7,"y":914.1,"icon":"media/icon/L09.png","video":"media/sight/L09.mp4","poster":"media/sight/L09.jpg"},{"id":"L10","name":"장동 산림욕장","gu":"대덕구","dong":"장동","x":948.0,"y":650.0,"icon":"media/icon/L10.png","video":"media/sight/L10.mp4","poster":"media/sight/L10.jpg"},{"id":"L11","name":"으능정이 거리","gu":"중구","dong":"은행동","x":841.8,"y":1002.9,"icon":"media/icon/L11.png","video":"media/sight/L11.mp4","poster":"media/sight/L11.jpg"},{"id":"L12","name":"장태산 자연휴양림","gu":"서구","dong":"장안동","x":444.0,"y":1599.2,"icon":"media/icon/L12.png","video":"media/sight/L12.mp4","poster":"media/sight/L12.jpg"},{"id":"L13","name":"유성온천 족욕체험장","gu":"유성구","dong":"봉명동","x":469.1,"y":859.0,"icon":"media/icon/L13.png","video":"media/sight/L13.mp4","poster":"media/sight/L13.jpg"},{"id":"L14","name":"대청댐·대청호","gu":"대덕구","dong":"미호동","x":1082.8,"y":197.2,"icon":"media/icon/L14.png","video":"media/sight/L14.mp4","poster":"media/sight/L14.jpg"},{"id":"L15","name":"뿌리공원","gu":"중구","dong":"침산동","x":664.9,"y":1249.5,"icon":"media/icon/L15.png","video":"media/sight/L15.mp4","poster":"media/sight/L15.jpg"},{"id":"L16","name":"대동하늘공원","gu":"동구","dong":"대동","x":949.3,"y":987.9,"icon":"media/icon/L16.png","video":"media/sight/L16.mp4","poster":"media/sight/L16.jpg"},{"id":"L17","name":"소제동 철도관사촌","gu":"동구","dong":"소제동","x":882.8,"y":961.9,"icon":"media/icon/L17.png","video":"media/sight/L17.mp4","poster":"media/sight/L17.jpg"}]};
+const CAT = {"한식":"--k","중식":"--c","일식":"--j","양식":"--w","베이커리":"--b","카페":"--f"};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const svg = document.getElementById('map'), land = document.getElementById('land'), overlay = document.getElementById('overlay'), leaders = document.getElementById('leaders');
+const pop = document.getElementById('pop'), vid = document.getElementById('vid'), bar = document.getElementById('bar'), sb = document.getElementById('sound');
+const NS = 'http://www.w3.org/2000/svg';
+const pinSVG = col => `<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 39C15 39 3 24.6 3 15A12 12 0 0 1 27 15C27 24.6 15 39 15 39Z" fill="${col}" stroke="#fff" stroke-width="2.4"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg>`;
+const state = { level: 0, gu: null, layer: 'all' };       // level 0 전체 · 1 구 · 2 깊게
+const showFood = () => state.layer !== 'sight', showSight = () => state.layer !== 'food';
+
+/* ---------- 바탕 ---------- */
+const [bx0, by0, bx1, by1] = DATA.bbox;
+const HOME = pad([bx0, by0, bx1 - bx0, by1 - by0], 0.05);
+const paths = {};
+DATA.districts.forEach(d => {
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d.d); p.setAttribute('class', 'dist');
+  p.addEventListener('click', () => { if (state.level === 0) enterDistrict(d.name); });
+  land.appendChild(p); paths[d.name] = p;
+});
+const labels = {};
+DATA.districts.forEach(d => { const el = document.createElement('div'); el.className = 'glabel'; el._d = d; el._pt = d.label; overlay.appendChild(el); labels[d.name] = el; });
+function labelText() {
+  Object.values(labels).forEach(el => { const d = el._d, parts = [];
+    if (showFood()) parts.push(`맛집 ${d.food}`); if (showSight()) parts.push(`명소 ${d.sight}`);
+    el.innerHTML = `<b>${d.name}</b><span>${parts.join(' · ')}</span>`; });
+}
+const dongs = {};
+DATA.pins.forEach(p => { const k = p.gu + '|' + p.dong; (dongs[k] = dongs[k] || []).push(p); });
+const dongEls = Object.entries(dongs).map(([k, arr]) => {
+  const el = document.createElement('div'); el.className = 'dong'; el.textContent = k.split('|')[1];
+  el._gu = k.split('|')[0]; el._pt = [arr.reduce((s, p) => s + p.x, 0) / arr.length, Math.min(...arr.map(p => p.y))];
+  overlay.appendChild(el); return el;
+});
+/* 범례 */
+const counts = {}; DATA.pins.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
+function legend() {
+  document.getElementById('legendList').innerHTML = Object.keys(CAT).map(c =>
+    `<li class="${showFood() ? '' : 'dim'}">${pinSVG(css(CAT[c])).replace('viewBox', 'width="14" height="19" viewBox')}${c} <em>${counts[c] || 0}</em></li>`).join('')
+    + `<li class="wide ${showSight() ? '' : 'dim'}"><img src="${DATA.items[1].icon}" alt="">명소 아이콘 <em>${DATA.items.length}</em></li>`;
+}
+
+/* ---------- 명소 아이콘 ---------- */
+const items = DATA.items.map((it, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'lm pop-in'; b.style.animationDelay = (200 + i * 40) + 'ms';
+  b.innerHTML = `<img src="${it.icon}" alt=""><span class="nm">${it.name}</span>`;
+  b.setAttribute('aria-label', `${it.name} (명소, ${it.gu} ${it.dong}) — 마우스를 올리면 영상 재생`);
+  b._it = it;
+  b.addEventListener('mouseenter', () => openPop(b)); b.addEventListener('mouseleave', () => schedHide());
+  b.addEventListener('focus', () => openPop(b)); b.addEventListener('blur', () => schedHide());
+  b.addEventListener('click', e => { e.stopPropagation(); turnSound(true); openPop(b); });
+  overlay.appendChild(b); return b;
+});
+
+/* ---------- 보기 상자 ---------- */
+let vb = HOME.slice(), animating = false, settleT = null;
+function setVB(b) { vb = b; svg.setAttribute('viewBox', b.map(v => v.toFixed(2)).join(' ')); place(); }
+function pad(b, f) { return [b[0] - b[2] * f, b[1] - b[3] * f, b[2] * (1 + 2 * f), b[3] * (1 + 2 * f)]; }
+function insets() {
+  const r = svg.getBoundingClientRect(), wide = r.width > 900;
+  if (wide) return { l: Math.min(400, r.width * 0.27), t: 80, r: 50, b: 70, W: r.width, H: r.height };
+  const R = id => document.getElementById(id).getBoundingClientRect(), tb = R('title'), lg = R('legend'), tp = R('topbar'), topBar = tp.top < r.height / 2;
+  return { l: 12, t: Math.max(tb.bottom, topBar ? tp.bottom : 0) - r.top + 12, r: 12, b: r.bottom - Math.min(lg.top, topBar ? Infinity : tp.top) + 10, W: r.width, H: r.height };
+}
+function fitAspect(b) {
+  const I = insets(), aw = I.W - I.l - I.r, ah = I.H - I.t - I.b;
+  const [bx, by, bw, bh] = b, s = Math.min(aw / bw, ah / bh);
+  return [bx - (I.l + (aw - bw * s) / 2) / s, by - (I.t + (ah - bh * s) / 2) / s, I.W / s, I.H / s];
+}
+function animateTo(target, ms = 720, done) {
+  const from = vb.slice(), t0 = performance.now(), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  hidePop(); animating = true;
+  (function step(now) { const t = Math.min(1, (now - t0) / ms), e = ease(t); setVB(from.map((v, i) => v + (target[i] - v) * e));
+    if (t < 1) requestAnimationFrame(step);
+    else { animating = false; clearTimeout(settleT); document.body.classList.add('settle'); cluster(); done && done();
+      settleT = setTimeout(() => document.body.classList.remove('settle'), 480); } })(t0);
+}
+function toScreen(x, y) { const m = svg.getScreenCTM(), r = overlay.getBoundingClientRect(); return [m.a * x + m.c * y + m.e - r.left, m.b * x + m.d * y + m.f - r.top]; }
+
+/* ---------- 상태 바꾸기 ---------- */
+const stack = [];
+function enterDistrict(name) {
+  state.level = 1; state.gu = name; stack.length = 0;
+  document.body.classList.remove('overview', 'deep');
+  Object.entries(paths).forEach(([n, p]) => p.classList.toggle('off', n !== name));
+  const d = DATA.districts.find(x => x.name === name), [x0, y0, x1, y1] = d.bbox;
+  const b = pad([x0, y0, x1 - x0, y1 - y0], 0.07); b[1] -= b[3] * 0.10; b[3] *= 1.10;
+  setBack(); setSub(); applyLayer();
+  animateTo(fitAspect(b));
+}
+function goHome() {
+  state.level = 0; state.gu = null; stack.length = 0;
+  document.body.classList.add('overview'); document.body.classList.remove('deep');
+  Object.values(paths).forEach(p => p.classList.remove('off'));
+  setBack(); setSub(); applyLayer(); animateTo(fitAspect(HOME));
+}
+function zoomCluster(members) {
+  stack.push(vb.slice());
+  const xs = members.map(p => p.x), ys = members.map(p => p.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), MIN = 40;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = Math.max(MIN, (x1 - x0) * 1.5), h = Math.max(MIN, (y1 - y0) * 1.5);
+  state.level = 2; document.body.classList.add('deep'); setBack(); setSub();
+  animateTo(fitAspect([cx - w / 2, cy - h / 2 - h * 0.12, w, h * 1.12]));
+}
+function back() {
+  if (state.level === 2 && stack.length) {
+    const prev = stack.pop(); if (!stack.length) { state.level = 1; document.body.classList.remove('deep'); }
+    setBack(); setSub(); animateTo(prev);
+  } else if (state.level >= 1) goHome();
+}
+function setBack() { document.querySelector('#back span').textContent = state.level === 2 ? `${state.gu} 전체` : '대전 전체'; }
+function setSub() {
+  const s = document.getElementById('sub'), h = document.getElementById('hint');
+  if (state.level === 0) {
+    s.innerHTML = `맛집 ${DATA.pins.length}곳과 명소 ${DATA.items.length}곳을 한 지도에 모았어요.<br>구를 누르면 크게 보이고, 핀·아이콘에 마우스를 올리면<br>그 자리에서 소개 영상이 재생돼요.`;
+    h.textContent = '구를 눌러 확대해 보세요';
+  } else {
+    const nf = DATA.pins.filter(p => p.gu === state.gu).length, ns = DATA.items.filter(p => p.gu === state.gu).length, parts = [];
+    if (showFood()) parts.push(`맛집 ${nf}곳`); if (showSight()) parts.push(`명소 ${ns}곳`);
+    s.innerHTML = `<b style="color:#5A4330;font-size:20px">${state.gu}</b> · ${parts.join(' · ')}` + (showFood() ? '<br>숫자 핀은 가까이 모인 맛집이에요. 누르면 더 크게 보여요.' : '');
+    h.textContent = '핀·아이콘에 마우스를 올리면 영상이 재생돼요';
+  }
+}
+function applyLayer() {
+  document.querySelectorAll('#layers button').forEach(b => b.classList.toggle('on', b.dataset.l === state.layer));
+  items.forEach(b => b.classList.toggle('off', !showSight() || (state.level > 0 && b._it.gu !== state.gu)));
+  if (state.level > 0 && showFood()) { if (!pinEls.length) showPins(state.gu); } else clearPins();
+  labelText(); legend(); setSub(); cluster(); place();
+}
+document.querySelectorAll('#layers button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); state.layer = b.dataset.l; hidePop(); applyLayer(); }));
+document.getElementById('back').addEventListener('click', back);
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (pop.classList.contains('show')) hidePop(); else back(); } });
+
+/* ---------- 맛집 핀·묶음 ---------- */
+let pinEls = [], clusterEls = [];
+function clearPins() { pinEls.forEach(e => e.remove()); clusterEls.forEach(e => e.remove()); pinEls = []; clusterEls = []; }
+function showPins(gu) {
+  clearPins();
+  DATA.pins.filter(p => p.gu === gu).forEach((p, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pin drop'; b.style.animationDelay = (380 + i * 28) + 'ms';
+    b.setAttribute('aria-label', `${p.name} (${p.cat}, ${p.dong}) — 마우스를 올리면 영상 재생`);
+    b.innerHTML = pinSVG(css(CAT[p.cat])); b._p = p;
+    b.addEventListener('mouseenter', () => openPop(b)); b.addEventListener('mouseleave', () => schedHide());
+    b.addEventListener('focus', () => openPop(b)); b.addEventListener('blur', () => schedHide());
+    b.addEventListener('click', e => { e.stopPropagation(); turnSound(true); openPop(b); });
+    overlay.appendChild(b); pinEls.push(b);
+  });
+}
+function cluster() {
+  clusterEls.forEach(e => e.remove()); clusterEls = [];
+  if (!pinEls.length) { place(); return; }
+  const R = 30, pts = pinEls.map(b => ({ b, s: toScreen(b._p.x, b._p.y) })), used = new Set(), groups = [];
+  pts.forEach(a => { if (used.has(a)) return;
+    const grp = pts.filter(o => !used.has(o) && Math.hypot(o.s[0] - a.s[0], o.s[1] - a.s[1]) < R);
+    if (grp.length >= 2) { grp.forEach(o => used.add(o)); groups.push(grp); } });
+  const cen = g => [g.reduce((s, o) => s + o.s[0], 0) / g.length, g.reduce((s, o) => s + o.s[1], 0) / g.length];
+  let moved = true;
+  while (moved) { moved = false;
+    pts.forEach(a => { if (used.has(a)) return;
+      const g = groups.find(gr => { const [cx, cy] = cen(gr); return Math.abs(a.s[0] - cx) < 40 && a.s[1] - cy > -30 && a.s[1] - cy < 70; });
+      if (g) { g.push(a); used.add(a); moved = true; } }); }
+  let merged = true;
+  while (merged) { merged = false;
+    outer: for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {
+      const a = cen(groups[i]), c = cen(groups[j]);
+      if (Math.hypot(a[0] - c[0], a[1] - c[1]) < 48) { groups[i] = groups[i].concat(groups[j]); groups.splice(j, 1); merged = true; break outer; } } }
+  pts.forEach(a => { if (!used.has(a)) a.b.style.visibility = ''; });
+  groups.forEach(grp => {
+    grp.forEach(o => { o.b.style.visibility = 'hidden'; });
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'cluster';
+    c.innerHTML = `<i></i>${grp.length}`; c._members = grp.map(o => o.b._p);
+    c._pt = [c._members.reduce((s, p) => s + p.x, 0) / grp.length, c._members.reduce((s, p) => s + p.y, 0) / grp.length];
+    c.setAttribute('aria-label', `맛집 ${grp.length}곳이 모여 있어요 — 눌러서 확대: ` + c._members.map(p => p.name).join(', '));
+    c.addEventListener('click', e => { e.stopPropagation(); turnSound(true); zoomCluster(c._members); });
+    overlay.appendChild(c); clusterEls.push(c);
+  });
+  place();
+}
+
+/* ---------- 명소 아이콘·구 이름 자리 잡기 ---------- */
+// 후보 자리: 실제 위치 바로 위(기본)에서 가까운 순. 아래로 비키는 것은 조금 덜 좋게 본다.
+const CANDS = (() => { const c = [];
+  for (let r = 0; r <= 320; r += 6) for (let k = 0; k < (r ? 24 : 1); k++) {
+    const a = -Math.PI / 2 + k * Math.PI / 12, dx = Math.round(r * Math.cos(a)), dy = Math.round(r * Math.sin(a));
+    c.push([dx, dy, r * (dy > 0 ? 1.3 : 1)]);
+  }
+  return c.sort((p, q) => p[2] - q[2]); })();
+const LOFF = (() => { const c = [];
+  for (let dy = -110; dy <= 220; dy += 6) for (let dx = -160; dx <= 160; dx += 6) c.push([dx, dy, Math.hypot(dx, dy * (dy < 0 ? 1.4 : 1.15))]);
+  return c.sort((p, q) => p[2] - q[2]); })();
+const overlapBox = (a, b, m) => Math.abs(a.x - b.x) < (a.w + b.w) / 2 + m && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + m;
+function uiBoxes() {
+  const o = overlay.getBoundingClientRect();
+  return ['title', 'legend', 'topbar'].map(id => { const r = document.getElementById(id).getBoundingClientRect();
+    return { x: (r.left + r.right) / 2 - o.left, y: (r.top + r.bottom) / 2 - o.top, w: r.width + 12, h: r.height + 12 }; });
+}
+function layoutIcons(P, obst, S) {   // 붐비는 것부터, 핀·단추·먼저 놓인 아이콘·남의 위치 점과 겹치지 않는 가장 가까운 자리
+  const o = overlay.getBoundingClientRect(), W = o.width, H = o.height;
+  const live = P.filter(p => !p.k), dots = live.map(p => ({ x: p.ax, y: p.ay, w: 8, h: 8, p }));
+  const crowd = p => live.filter(q => q !== p && Math.hypot(q.ax - p.ax, q.ay - p.ay) < 150).length + obst.filter(b => Math.hypot(b.x - p.ax, b.y - p.ay) < 150).length;
+  const placed = [];
+  live.sort((a, b) => crowd(b) - crowd(a) || a.ay - b.ay).forEach(p => {
+    let best = null, bestCost = Infinity;
+    for (const [dx, dy, d] of CANDS) {
+      const c = { x: p.ax + dx, y: p.ay - p.h / 2 + dy, w: p.w, h: p.h };
+      let cost = d;
+      if (c.x - c.w / 2 < 4 || c.x + c.w / 2 > W - 4 || c.y - c.h / 2 < 4 || c.y + c.h / 2 > H - 4) cost += 1e4;
+      for (const b of obst) if (overlapBox(c, b, 3)) { cost += 1e4; break; }
+      for (const b of placed) if (overlapBox(c, b, 4)) { cost += 1e4; break; }
+      for (const b of dots) if (b.p !== p && overlapBox(c, b, 0)) { cost += 5e3; break; }
+      if (d > 8 && Math.abs(p.ax - c.x) < S / 2 && p.ay > c.y - c.h / 2 && p.ay < c.y - c.h / 2 + S) cost += 5e3;   // 제 위치 점을 그림이 덮지 않게
+      if (cost < bestCost) { bestCost = cost; best = c; if (cost < 1e3) break; }
+    }
+    p.x = best.x; p.y = best.y; placed.push(best);
+  });
+  const side = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+  const crosses = (a, b) => { const A = [a.ax, a.ay], B = [a.x, a.y], C = [b.ax, b.ay], D = [b.x, b.y];
+    return side(A, B, C) * side(A, B, D) < 0 && side(C, D, A) * side(C, D, B) < 0; };
+  for (let pass = 0; pass < 4; pass++) {
+    let swapped = false;
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+      const a = live[i], b = live[j];
+      if (!crosses(a, b)) continue;
+      const ca = { x: b.x, y: b.y + (b.h - a.h) / 2, w: a.w, h: a.h }, cb = { x: a.x, y: a.y + (a.h - b.h) / 2, w: b.w, h: b.h };
+      const others = live.filter(q => q !== a && q !== b);
+      const ok = c => c.x - c.w / 2 >= 4 && c.x + c.w / 2 <= W - 4 && !obst.some(o => overlapBox(c, o, 3)) && !others.some(q => overlapBox(c, q, 4));
+      if (ok(ca) && ok(cb) && !overlapBox(ca, cb, 4)) { a.x = ca.x; a.y = ca.y; b.x = cb.x; b.y = cb.y; swapped = true; }
+    }
+    if (!swapped) break;
+  }
+}
+function placeLabels(P) {   // 구 이름표: 아이콘·위치 점·점선을 피해 그 구 안의 가장 가까운 빈자리
+  const o = overlay.getBoundingClientRect(), inv = svg.getScreenCTM().inverse(), vis = P.filter(p => !p.k);
+  const boxes = vis.map(p => ({ x: p.x, y: p.y, w: p.w + 8, h: p.h + 8 })).concat(vis.map(p => ({ x: p.ax, y: p.ay, w: 12, h: 12 })));
+  leaders.querySelectorAll('line').forEach(l => { const x1 = +l.getAttribute('x1'), y1 = +l.getAttribute('y1'), x2 = +l.getAttribute('x2'), y2 = +l.getAttribute('y2');
+    for (let t = 0; t <= 1.001; t += 0.125) boxes.push({ x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t, w: 6, h: 6 }); });
+  const inside = (name, x, y) => paths[name].isPointInFill(new DOMPoint(x + o.left, y + o.top).matrixTransform(inv));
+  Object.values(labels).forEach(el => {
+    const [ax, ay] = toScreen(...el._pt), w = el.offsetWidth + 6, h = el.offsetHeight + 4, n = el._d.name;
+    let best = [ax, ay];
+    for (const [dx, dy] of LOFF) {
+      const c = { x: ax + dx, y: ay + dy, w, h };
+      if (boxes.some(b => overlapBox(c, b, 0))) continue;
+      if (!inside(n, c.x, c.y) || !inside(n, c.x - w * 0.3, c.y) || !inside(n, c.x + w * 0.3, c.y) || !inside(n, c.x, c.y - h * 0.35) || !inside(n, c.x, c.y + h * 0.35)) continue;
+      best = [c.x, c.y]; break;
+    }
+    el._off = [best[0] - ax, best[1] - ay];
+    el.style.left = best[0] + 'px'; el.style.top = best[1] + 'px';
+    boxes.push({ x: best[0], y: best[1], w, h });
+  });
+}
+
+/* ---------- 배치 ---------- */
+function blockers() {
+  const o = overlay.getBoundingClientRect();
+  return ['title', 'legend'].map(id => { const r = document.getElementById(id).getBoundingClientRect();
+    return [r.left - o.left - 24, r.top - o.top - 46, r.right - o.left + 24, r.bottom - o.top + 16]; });
+}
+function blocked(x, y, B) { return B.some(([a, b, c, d]) => x > a && x < c && y > b && y < d); }
+function place() {
+  const B = blockers();
+  Object.values(labels).forEach(el => { const [x, y] = toScreen(...el._pt), off = el._off || [0, 0]; el.style.left = (x + off[0]) + 'px'; el.style.top = (y + off[1]) + 'px'; });
+  dongEls.forEach(el => { el.style.display = (el._gu === state.gu && showFood()) ? '' : 'none'; const [x, y] = toScreen(...el._pt);
+    el.style.left = x + 'px'; el.style.top = (y - 54) + 'px'; el.classList.toggle('blk', blocked(x, y - 54, B)); });
+  const obst = [];
+  pinEls.forEach(b => { const [x, y] = toScreen(b._p.x, b._p.y); b.style.left = x + 'px'; b.style.top = y + 'px';
+    const k = blocked(x, y, B); b.classList.toggle('blk', k); if (!k && b.style.visibility !== 'hidden') obst.push({ x, y: y - 20, w: 30, h: 40 }); });
+  clusterEls.forEach(c => { const [x, y] = toScreen(...c._pt); c.style.left = x + 'px'; c.style.top = y + 'px';
+    const k = blocked(x, y, B); c.classList.toggle('blk', k); if (!k) obst.push({ x, y, w: 54, h: 54 }); });
+  // 명소 아이콘: 실제 위치 바로 위가 기본 자리, 겹치면 가장 가까운 빈자리로 옮기고 점선으로 잇는다
+  const narrow = innerWidth < 760, S = state.level === 0 ? (narrow ? 38 : 50) : (narrow ? 60 : 76);
+  const live = items.filter(b => !b.classList.contains('off'));
+  live.forEach(b => b.style.setProperty('--s', S + 'px'));
+  const P = live.map(b => { const [x, y] = toScreen(b._it.x, b._it.y), nm = b.querySelector('.nm');
+    const w = state.level === 0 ? S : Math.max(S, nm.offsetWidth || 60), h = state.level === 0 ? S : S + (nm.offsetHeight || 20) - 2, off = b._off || [0, 0];
+    return { b, ax: x, ay: y, x: x + off[0], y: y - h / 2 + off[1], w, h, k: blocked(x, y, B) }; });
+  if (!animating) { layoutIcons(P, obst.concat(uiBoxes()), S); P.forEach(p => { p.b._off = [p.x - p.ax, p.y - (p.ay - p.h / 2)]; }); }
+  leaders.innerHTML = '';
+  P.forEach(p => {
+    const left = p.x - p.w / 2, top = p.y - p.h / 2;
+    p.b.style.left = left + 'px'; p.b.style.top = top + 'px'; p.b.style.width = p.w + 'px';
+    p.b.classList.toggle('blk', p.k);
+    // 점선 끝 = 그림에서 실제 위치에 가장 가까운 점
+    const bx = Math.max(p.x - S / 2 + 6, Math.min(p.x + S / 2 - 6, p.ax)), by = Math.max(top + 6, Math.min(top + S - 4, p.ay));
+    if (!animating && !p.k && Math.hypot(bx - p.ax, by - p.ay) > 10) leaders.insertAdjacentHTML('beforeend', `<line x1="${p.ax}" y1="${p.ay}" x2="${bx}" y2="${by}"/><circle cx="${p.ax}" cy="${p.ay}" r="3.2"/>`);
+  });
+  if (state.level === 0 && !animating) placeLabels(P);
+  if (pop.classList.contains('show') && pop._anchor) posPop(pop._anchor);
+}
+
+/* ---------- 영상 팝업 ---------- */
+let hideT = null, soundOn = false, soundTouched = false;
+function turnSound(on) { soundOn = on; sb.classList.toggle('on', on); sb.setAttribute('aria-pressed', on); sb.textContent = on ? '🔊 소리 끄기' : '🔈 소리 켜기';
+  vid.muted = !on; pop.classList.toggle('muted', !on); if (on && pop.classList.contains('show')) vid.play().catch(() => {}); }
+sb.addEventListener('click', e => { e.stopPropagation(); soundTouched = true; turnSound(!soundOn); });
+document.getElementById('stage').addEventListener('pointerdown', e => { if (!soundTouched && !e.target.closest('#sound')) { soundTouched = true; turnSound(true); } }, true);
+function openPop(btn) {
+  clearTimeout(hideT);
+  pinEls.forEach(b => b.classList.toggle('on', b === btn)); items.forEach(b => b.classList.toggle('on', b === btn));
+  const food = !!btn._p, x = food ? btn._p : btn._it; pop._anchor = btn;
+  if (pop._id !== x.id) {
+    pop._id = x.id; document.getElementById('pName').textContent = x.name;
+    const chip = document.getElementById('pChip'); chip.textContent = food ? x.cat : '명소'; chip.style.background = food ? css(CAT[x.cat]) : css('--sight');
+    document.getElementById('pWhere').textContent = food ? `${x.gu} ${x.dong} · ${x.menu}` : `대전 ${x.gu} ${x.dong}`;
+    const note = document.getElementById('pNote'); note.textContent = x.note || ''; note.style.display = x.note ? '' : 'none';
+    vid.poster = x.poster; vid.src = x.video; vid.currentTime = 0;
+  }
+  posPop(btn); pop.classList.add('show');
+  vid.muted = !soundOn; pop.classList.toggle('muted', !soundOn);
+  const pr = vid.play(); if (pr && pr.catch) pr.catch(() => { vid.muted = true; pop.classList.add('muted'); sb.classList.add('nudge'); vid.play().catch(() => {}); });
+}
+vid.addEventListener('timeupdate', () => { bar.style.width = (vid.duration ? vid.currentTime / vid.duration * 100 : 0) + '%'; });
+function posPop(btn) {
+  const tgt = btn._it ? btn.querySelector('img') : btn, r = tgt.getBoundingClientRect(), o = overlay.getBoundingClientRect(), W = pop.offsetWidth || 460, H = pop.offsetHeight || 320;
+  let left = r.left + r.width / 2 - o.left - W / 2, top = r.top - o.top - H - 14, below = false;
+  if (top < 8) { top = r.bottom - o.top + (btn._it ? 26 : 14); below = true; }
+  const cl = Math.max(8, Math.min(o.width - W - 8, left));
+  pop.querySelector('.arrow').style.left = `calc(50% + ${left - cl}px)`;
+  pop.classList.toggle('below', below); pop.style.left = cl + 'px'; pop.style.top = top + 'px';
+}
+function schedHide() { clearTimeout(hideT); hideT = setTimeout(hidePop, 160); }
+function hidePop() { clearTimeout(hideT); pop.classList.remove('show'); vid.pause(); pinEls.forEach(b => b.classList.remove('on')); items.forEach(b => b.classList.remove('on')); }
+document.getElementById('stage').addEventListener('click', e => { if (!e.target.closest('.pin,.lm')) hidePop(); });
+
+/* ---------- 시작 ---------- */
+addEventListener('resize', () => { if (state.level === 0) setVB(fitAspect(HOME)); place(); cluster(); });
+applyLayer(); requestAnimationFrame(() => setVB(fitAspect(HOME)));
+document.fonts && document.fonts.ready.then(place);
+</script>
+</body>
+</html>
