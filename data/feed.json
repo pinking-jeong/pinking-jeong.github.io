@@ -1,6 +1,36 @@
 {
- "updated": "2026.11.29 10:57",
+ "updated": "2026.11.30 11:37",
  "items": [
+  {
+   "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
+   "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+   "source": "Simon Willison",
+   "date": "2026.11.30"
+  },
+  {
+   "title": "sqlite-utils 4.2.2",
+   "link": "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
+   "source": "Simon Willison",
+   "date": "2026.11.30"
+  },
+  {
+   "title": "Why I can't sell you a €1 email inbox",
+   "link": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+   "source": "Hacker News",
+   "date": "2026.11.30"
+  },
+  {
+   "title": "If you want failover to work well, use it often",
+   "link": "https://bencane.com/posts/2026-11-25-failover-often/",
+   "source": "Hacker News",
+   "date": "2026.11.30"
+  },
+  {
+   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+   "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+   "source": "Hacker News",
+   "date": "2026.11.29"
+  },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
    "link": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
@@ -8,32 +38,14 @@
    "date": "2026.11.29"
   },
   {
-   "title": "Silently degrading the model's capabilities is sabotage",
-   "link": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-   "source": "Hacker News",
-   "date": "2026.11.29"
-  },
-  {
-   "title": "Audible removes download option for purchased audiobooks",
-   "link": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
-   "source": "Hacker News",
-   "date": "2026.11.28"
-  },
-  {
-   "title": "Farewell",
-   "link": "https://github.com/p-e-w/heretic/issues/601",
-   "source": "Hacker News",
-   "date": "2026.11.28"
-  },
-  {
-   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
-   "link": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-   "source": "Hacker News",
-   "date": "2026.11.28"
-  },
-  {
    "title": "datasette-charts-pie 0.1a0",
    "link": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
+   "source": "Simon Willison",
+   "date": "2026.11.28"
+  },
+  {
+   "title": "datasette-charts 0.5a0",
+   "link": "https://simonwillison.net/2026/Nov/28/datasette-charts/",
    "source": "Simon Willison",
    "date": "2026.11.28"
   },
@@ -54,24 +66,6 @@
    "link": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
    "source": "Simon Willison",
    "date": "2026.11.27"
-  },
-  {
-   "title": "sqlite3_rsync: Database Remote-Copy Tool For SQLite",
-   "link": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
-   "source": "Simon Willison",
-   "date": "2026.11.26"
-  },
-  {
-   "title": "The New York Times warns photographers not to update Photoshop over AI features",
-   "link": "https://simonwillison.net/2026/Nov/26/hn-50651685/",
-   "source": "Simon Willison",
-   "date": "2026.11.26"
-  },
-  {
-   "title": "Quoting Scott Aaronson",
-   "link": "https://simonwillison.net/2026/Nov/25/scott-aaronson/",
-   "source": "Simon Willison",
-   "date": "2026.11.26"
   },
   {
    "title": "Technology Companies Dominate Advertising at North Korean Football Matches",
