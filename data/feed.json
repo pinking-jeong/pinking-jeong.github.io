@@ -1,6 +1,48 @@
 {
- "updated": "2026.11.30 11:37",
+ "updated": "2026.12.01 18:52",
  "items": [
+  {
+   "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
+   "link": "https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/",
+   "source": "Hacker News",
+   "date": "2026.12.01"
+  },
+  {
+   "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+   "link": "https://cirg.org/statements/1/",
+   "source": "Hacker News",
+   "date": "2026.12.01"
+  },
+  {
+   "title": "Week Progress",
+   "link": "https://simonwillison.net/2026/Nov/30/week-progress/",
+   "source": "Simon Willison",
+   "date": "2026.12.01"
+  },
+  {
+   "title": "CrowdGPT – A Collaboratively Trained AI",
+   "link": "https://www.crowdgpt.net/",
+   "source": "Hacker News",
+   "date": "2026.12.01"
+  },
+  {
+   "title": "Philip Emanuel Weidmann has died",
+   "link": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
+   "source": "Hacker News",
+   "date": "2026.12.01"
+  },
+  {
+   "title": "We Must Pace the Frontier, Part 2",
+   "link": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+   "source": "Hacker News",
+   "date": "2026.11.30"
+  },
+  {
+   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+   "link": "https://github.com/QuixiAI/nvdriver",
+   "source": "Hacker News",
+   "date": "2026.11.30"
+  },
   {
    "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
    "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
@@ -12,24 +54,6 @@
    "link": "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
    "source": "Simon Willison",
    "date": "2026.11.30"
-  },
-  {
-   "title": "Why I can't sell you a €1 email inbox",
-   "link": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
-   "source": "Hacker News",
-   "date": "2026.11.30"
-  },
-  {
-   "title": "If you want failover to work well, use it often",
-   "link": "https://bencane.com/posts/2026-11-25-failover-often/",
-   "source": "Hacker News",
-   "date": "2026.11.30"
-  },
-  {
-   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-   "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-   "source": "Hacker News",
-   "date": "2026.11.29"
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -58,12 +82,6 @@
   {
    "title": "datasette-mcp 0.4",
    "link": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-   "source": "Simon Willison",
-   "date": "2026.11.27"
-  },
-  {
-   "title": "Quoting Jack Despain Zhou",
-   "link": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
    "source": "Simon Willison",
    "date": "2026.11.27"
   },
@@ -164,6 +182,24 @@
    "date": "2026.10.13"
   },
   {
+   "title": "IAEA and International Laboratories Confirm Marine Monitoring Data Reported by Japan under Additional Measures",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-and-international-laboratories-confirm-marine-monitoring-data-reported-by-japan-under-additional-measures",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA Follow-up Mission Reviews Finland’s Nuclear and Radiation Safety Framework and Radioactive Waste Management",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-follow-up-mission-reviews-finlands-nuclear-and-radiation-safety-framework-and-radioactive-waste-management",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA Symposium to Explore Latest Advances in Nuclear Energy Research and Development",
+   "link": "http://www.iaea.org/newscenter/news/iaea-symposium-to-explore-latest-advances-in-nuclear-energy-research-and-development",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
    "title": "Update 377 – IAEA Director General Statement on Situation in Ukraine",
    "link": "http://www.iaea.org/newscenter/pressreleases/update-377-iaea-director-general-statement-on-situation-in-ukraine",
    "source": "IAEA",
@@ -190,24 +226,6 @@
   {
    "title": "Update 376 – IAEA Director General Statement on Situation in Ukraine",
    "link": "http://www.iaea.org/newscenter/pressreleases/update-376-iaea-director-general-statement-on-situation-in-ukraine",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA and Global Partnership of Nuclear Communities Strengthen Cooperation on Local Engagement",
-   "link": "http://www.iaea.org/newscenter/news/iaea-and-global-partnership-of-nuclear-communities-strengthen-cooperation-on-local-engagement",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA and Global Partnership of Nuclear Communities Strengthen Cooperation on Local Engagement",
-   "link": "http://www.iaea.org/newscenter/news/iaea-and-global-partnership-of-nuclear-communities-strengthen-cooperation-on-local-engagement",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Reviews Bangladesh’s Nuclear and Radiological Emergency Preparedness and Response",
-   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-reviews-bangladeshs-nuclear-and-radiological-emergency-preparedness-and-response",
    "source": "IAEA",
    "date": ""
   }
