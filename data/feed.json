@@ -1,16 +1,94 @@
 {
- "updated": "2026.12.01 18:52",
+ "updated": "2026.12.03 01:44",
  "items": [
   {
-   "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
-   "link": "https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/",
+   "title": "Objections to \"AI\"",
+   "link": "https://eugenrochko.com/robots",
    "source": "Hacker News",
-   "date": "2026.12.01"
+   "date": "2026.12.02"
   },
   {
-   "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
-   "link": "https://cirg.org/statements/1/",
+   "title": "Don't Trust People Who Talk Like This",
+   "link": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this",
    "source": "Hacker News",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+   "link": "https://deepmind.google/models/gemma/cellgemma/",
+   "source": "Hacker News",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "OpenMono: The open-source mono font",
+   "link": "https://openmono.com/",
+   "source": "Hacker News",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "Code-driven AI illustrations are more useful than images from image models",
+   "link": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "source": "Hacker News",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+   "link": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+   "source": "Simon Willison",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "datasette 1.0a46",
+   "link": "https://simonwillison.net/2026/Dec/1/datasette-2/",
+   "source": "Simon Willison",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "ty 1.0",
+   "link": "https://simonwillison.net/2026/Dec/1/ty/",
+   "source": "Simon Willison",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "AT Protocol: The Spaces Public Beta is Now Live",
+   "link": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
+   "source": "Simon Willison",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
+   "link": "https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers",
+   "source": "Hacker News",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "ATProto's private data protocol is now in beta",
+   "link": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+   "source": "Hacker News",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+   "link": "https://www.aboutamazon.com/amazon-ergo",
+   "source": "Hacker News",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "Quoting Josh Dunsterville",
+   "link": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
+   "source": "Simon Willison",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "Quick Take: Kim Jong Un Doubles Down on North Korea’s Nuclear Status Ahead of China Trip",
+   "link": "https://www.38north.org/2026/12/quick-take-kim-jong-un-doubles-down-on-north-koreas-nuclear-status-ahead-of-china-trip/",
+   "source": "38 North",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "datasette 1.0a45",
+   "link": "https://simonwillison.net/2026/Dec/1/datasette/",
+   "source": "Simon Willison",
    "date": "2026.12.01"
   },
   {
@@ -20,70 +98,10 @@
    "date": "2026.12.01"
   },
   {
-   "title": "CrowdGPT – A Collaboratively Trained AI",
-   "link": "https://www.crowdgpt.net/",
-   "source": "Hacker News",
-   "date": "2026.12.01"
-  },
-  {
-   "title": "Philip Emanuel Weidmann has died",
-   "link": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
-   "source": "Hacker News",
-   "date": "2026.12.01"
-  },
-  {
-   "title": "We Must Pace the Frontier, Part 2",
-   "link": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-   "source": "Hacker News",
-   "date": "2026.11.30"
-  },
-  {
-   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-   "link": "https://github.com/QuixiAI/nvdriver",
-   "source": "Hacker News",
-   "date": "2026.11.30"
-  },
-  {
-   "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
+   "title": "Lenny's Podcast: Coding is solved—now what do we do?",
    "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
    "source": "Simon Willison",
    "date": "2026.11.30"
-  },
-  {
-   "title": "sqlite-utils 4.2.2",
-   "link": "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
-   "source": "Simon Willison",
-   "date": "2026.11.30"
-  },
-  {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
-   "link": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-   "source": "Simon Willison",
-   "date": "2026.11.29"
-  },
-  {
-   "title": "datasette-charts-pie 0.1a0",
-   "link": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
-   "source": "Simon Willison",
-   "date": "2026.11.28"
-  },
-  {
-   "title": "datasette-charts 0.5a0",
-   "link": "https://simonwillison.net/2026/Nov/28/datasette-charts/",
-   "source": "Simon Willison",
-   "date": "2026.11.28"
-  },
-  {
-   "title": "datasette-charts 0.4a0",
-   "link": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
-   "source": "Simon Willison",
-   "date": "2026.11.28"
-  },
-  {
-   "title": "datasette-mcp 0.4",
-   "link": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-   "source": "Simon Willison",
-   "date": "2026.11.27"
   },
   {
    "title": "Technology Companies Dominate Advertising at North Korean Football Matches",
@@ -152,12 +170,6 @@
    "date": "2026.10.30"
   },
   {
-   "title": "North Korea Continues Installing New Fencing",
-   "link": "https://www.38north.org/2026/10/north-korea-continues-installing-new-fencing/",
-   "source": "38 North",
-   "date": "2026.10.29"
-  },
-  {
    "title": "How Nuclear Security Can Help Bring the US and China Together on AI",
    "link": "https://nonproliferation.org/how-nuclear-security-can-help-bring-the-us-and-china-together-on-ai/",
    "source": "CNS",
@@ -182,8 +194,38 @@
    "date": "2026.10.13"
   },
   {
+   "title": "Women in Nuclear: China Hosts IAEA Lise Meitner Programme",
+   "link": "http://www.iaea.org/newscenter/news/women-in-nuclear-china-hosts-iaea-lise-meitner-programme",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA Uses Nuclear Science to Assess Nepal’s Water Resources After Devastating Floods",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-uses-nuclear-science-to-assess-nepals-water-resources-after-devastating-floods",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA ATLAS Initiative Holds First Steering Committee Meeting amid Strong International Participation",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-atlas-initiative-holds-first-steering-committee-meeting-amid-strong-international-participation",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
    "title": "IAEA and International Laboratories Confirm Marine Monitoring Data Reported by Japan under Additional Measures",
    "link": "http://www.iaea.org/newscenter/pressreleases/iaea-and-international-laboratories-confirm-marine-monitoring-data-reported-by-japan-under-additional-measures",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA and Urenco Renew Partnership on Workforce Development, with Total Contributions Exceeding €1 Million",
+   "link": "http://www.iaea.org/newscenter/news/iaea-and-urenco-renew-partnership-on-workforce-development-with-total-contributions-exceeding-eur1-million",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA and Urenco Renew Partnership on Workforce Development, with Total Contributions Exceeding €1 Million",
+   "link": "http://www.iaea.org/newscenter/news/iaea-and-urenco-renew-partnership-on-workforce-development-with-total-contributions-exceeding-eur1-million",
    "source": "IAEA",
    "date": ""
   },
@@ -196,36 +238,6 @@
   {
    "title": "IAEA Symposium to Explore Latest Advances in Nuclear Energy Research and Development",
    "link": "http://www.iaea.org/newscenter/news/iaea-symposium-to-explore-latest-advances-in-nuclear-energy-research-and-development",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "Update 377 – IAEA Director General Statement on Situation in Ukraine",
-   "link": "http://www.iaea.org/newscenter/pressreleases/update-377-iaea-director-general-statement-on-situation-in-ukraine",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Visitor Centre Launches Pilot Programme for High Schools",
-   "link": "http://www.iaea.org/newscenter/news/iaea-visitor-centre-launches-pilot-programme-for-high-schools",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Publications: Nuclear Knowledge at Your Fingertips",
-   "link": "http://www.iaea.org/newscenter/news/iaea-publications-nuclear-knowledge-at-your-fingertips",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "Supporting Children's Health Using Nuclear Techniques",
-   "link": "http://www.iaea.org/newscenter/news/supporting-childrens-health-using-nuclear-techniques",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "Update 376 – IAEA Director General Statement on Situation in Ukraine",
-   "link": "http://www.iaea.org/newscenter/pressreleases/update-376-iaea-director-general-statement-on-situation-in-ukraine",
    "source": "IAEA",
    "date": ""
   }
