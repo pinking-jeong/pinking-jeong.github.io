@@ -1,35 +1,77 @@
 {
- "updated": "2026.12.03 01:44",
+ "updated": "2026.12.04 05:58",
  "items": [
   {
-   "title": "Objections to \"AI\"",
-   "link": "https://eugenrochko.com/robots",
+   "title": "Prelude 9B open European model",
+   "link": "https://openeurollm.eu/blog/prelude-announcement",
    "source": "Hacker News",
-   "date": "2026.12.02"
+   "date": "2026.12.04"
   },
   {
-   "title": "Don't Trust People Who Talk Like This",
-   "link": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this",
+   "title": "Rex is now available to everyone",
+   "link": "https://www.superlogical.com/updates/rex-available-to-everyone",
    "source": "Hacker News",
-   "date": "2026.12.02"
+   "date": "2026.12.04"
   },
   {
-   "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-   "link": "https://deepmind.google/models/gemma/cellgemma/",
+   "title": "How Far Behind Are Open-Weight Models?",
+   "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
    "source": "Hacker News",
-   "date": "2026.12.02"
+   "date": "2026.12.04"
   },
   {
-   "title": "OpenMono: The open-source mono font",
-   "link": "https://openmono.com/",
-   "source": "Hacker News",
-   "date": "2026.12.02"
+   "title": "Bridging Friendship and Friction: The Strategic Complexities of North Korea-China Relations",
+   "link": "https://www.38north.org/2026/12/bridging-friendship-and-friction-the-strategic-complexities-of-north-korea-china-relations/",
+   "source": "38 North",
+   "date": "2026.12.04"
   },
   {
-   "title": "Code-driven AI illustrations are more useful than images from image models",
-   "link": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+   "link": "https://github.com/MiniMax-AI/MiniMax-M4",
    "source": "Hacker News",
-   "date": "2026.12.02"
+   "date": "2026.12.04"
+  },
+  {
+   "title": "Bayer's 'Feed a Bee' campaign was used to fight bee protections",
+   "link": "https://www.grilled.media/feed-a-bee/",
+   "source": "Hacker News",
+   "date": "2026.12.03"
+  },
+  {
+   "title": "I wish we’d stop talking about how we’re going to cure cancer",
+   "link": "https://www.science.org/content/blog-post/stop-it-just-stop-it",
+   "source": "Hacker News",
+   "date": "2026.12.03"
+  },
+  {
+   "title": "Cloudflare will be fully post-quantum in 2027",
+   "link": "https://blog.cloudflare.com/project-quantum-leap/",
+   "source": "Hacker News",
+   "date": "2026.12.03"
+  },
+  {
+   "title": "Quoting Matthew Prince",
+   "link": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+   "source": "Simon Willison",
+   "date": "2026.12.03"
+  },
+  {
+   "title": "Datasette Charts: Datasette Advent Day 2",
+   "link": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
+   "source": "Simon Willison",
+   "date": "2026.12.03"
+  },
+  {
+   "title": "datasette 1.0a47",
+   "link": "https://simonwillison.net/2026/Dec/2/datasette/",
+   "source": "Simon Willison",
+   "date": "2026.12.03"
+  },
+  {
+   "title": "NSA advises immediate transition to post-quantum cryptography",
+   "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "source": "Hacker News",
+   "date": "2026.12.03"
   },
   {
    "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
@@ -56,24 +98,6 @@
    "date": "2026.12.02"
   },
   {
-   "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
-   "link": "https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers",
-   "source": "Hacker News",
-   "date": "2026.12.02"
-  },
-  {
-   "title": "ATProto's private data protocol is now in beta",
-   "link": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
-   "source": "Hacker News",
-   "date": "2026.12.02"
-  },
-  {
-   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-   "link": "https://www.aboutamazon.com/amazon-ergo",
-   "source": "Hacker News",
-   "date": "2026.12.02"
-  },
-  {
    "title": "Quoting Josh Dunsterville",
    "link": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
    "source": "Simon Willison",
@@ -84,24 +108,6 @@
    "link": "https://www.38north.org/2026/12/quick-take-kim-jong-un-doubles-down-on-north-koreas-nuclear-status-ahead-of-china-trip/",
    "source": "38 North",
    "date": "2026.12.02"
-  },
-  {
-   "title": "datasette 1.0a45",
-   "link": "https://simonwillison.net/2026/Dec/1/datasette/",
-   "source": "Simon Willison",
-   "date": "2026.12.01"
-  },
-  {
-   "title": "Week Progress",
-   "link": "https://simonwillison.net/2026/Nov/30/week-progress/",
-   "source": "Simon Willison",
-   "date": "2026.12.01"
-  },
-  {
-   "title": "Lenny's Podcast: Coding is solved—now what do we do?",
-   "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
-   "source": "Simon Willison",
-   "date": "2026.11.30"
   },
   {
    "title": "Technology Companies Dominate Advertising at North Korean Football Matches",
@@ -164,12 +170,6 @@
    "date": "2026.11.03"
   },
   {
-   "title": "Saying It With Pictures: North Korea Flashes Its Latest ICBM, Old “New” SLBMs, and “Tactical Nuclear Attack” Sub",
-   "link": "https://www.38north.org/2026/10/saying-it-with-pictures-north-korea-flashes-its-latest-icbm-old-new-slbms-and-tactical-nuclear-attack-sub/",
-   "source": "38 North",
-   "date": "2026.10.30"
-  },
-  {
    "title": "How Nuclear Security Can Help Bring the US and China Together on AI",
    "link": "https://nonproliferation.org/how-nuclear-security-can-help-bring-the-us-and-china-together-on-ai/",
    "source": "CNS",
@@ -192,6 +192,12 @@
    "link": "https://nonproliferation.org/is-nuclear-cooperation-with-china-possible-is-it-desirable-revisited/",
    "source": "CNS",
    "date": "2026.10.13"
+  },
+  {
+   "title": "IAEA Mission says Italy is Committed to Improving Regulatory Framework for Nuclear and Radiation Safety",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-mission-says-italy-is-committed-to-improving-regulatory-framework-for-nuclear-and-radiation-safety",
+   "source": "IAEA",
+   "date": ""
   },
   {
    "title": "Women in Nuclear: China Hosts IAEA Lise Meitner Programme",
@@ -232,12 +238,6 @@
   {
    "title": "IAEA Follow-up Mission Reviews Finland’s Nuclear and Radiation Safety Framework and Radioactive Waste Management",
    "link": "http://www.iaea.org/newscenter/pressreleases/iaea-follow-up-mission-reviews-finlands-nuclear-and-radiation-safety-framework-and-radioactive-waste-management",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Symposium to Explore Latest Advances in Nuclear Energy Research and Development",
-   "link": "http://www.iaea.org/newscenter/news/iaea-symposium-to-explore-latest-advances-in-nuclear-energy-research-and-development",
    "source": "IAEA",
    "date": ""
   }
