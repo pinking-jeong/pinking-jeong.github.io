@@ -1,6 +1,54 @@
 {
- "updated": "2026.12.04 05:58",
+ "updated": "2026.12.04 19:37",
  "items": [
+  {
+   "title": "Qwen4-35B-A3B",
+   "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "source": "Hacker News",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "I quit big tech to build with AI",
+   "link": "https://drawsolve.com/blog/building-with-ai",
+   "source": "Hacker News",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
+   "link": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
+   "source": "Simon Willison",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "macOS 27.3: New \"Accessibility\" Permission Warning",
+   "link": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/",
+   "source": "Hacker News",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "North Korea Warms Up to China, but Broader Foreign Policy Alignment Remains Unclear",
+   "link": "https://www.38north.org/2026/12/north-korea-warms-up-to-china-but-broader-foreign-policy-alignment-remains-unclear/",
+   "source": "38 North",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+   "link": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+   "source": "Hacker News",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "datasette-graphql 3.1a0",
+   "link": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
+   "source": "Simon Willison",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "Post-quantum key exchange in Tailscale v1.106",
+   "link": "https://tailscale.com/blog/pqc-key-exchange",
+   "source": "Hacker News",
+   "date": "2026.12.04"
+  },
   {
    "title": "Prelude 9B open European model",
    "link": "https://openeurollm.eu/blog/prelude-announcement",
@@ -14,8 +62,8 @@
    "date": "2026.12.04"
   },
   {
-   "title": "How Far Behind Are Open-Weight Models?",
-   "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+   "title": "Laravel for COBOL",
+   "link": "https://github.com/pihedy/laravel-cobol",
    "source": "Hacker News",
    "date": "2026.12.04"
   },
@@ -24,30 +72,6 @@
    "link": "https://www.38north.org/2026/12/bridging-friendship-and-friction-the-strategic-complexities-of-north-korea-china-relations/",
    "source": "38 North",
    "date": "2026.12.04"
-  },
-  {
-   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
-   "link": "https://github.com/MiniMax-AI/MiniMax-M4",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
-   "title": "Bayer's 'Feed a Bee' campaign was used to fight bee protections",
-   "link": "https://www.grilled.media/feed-a-bee/",
-   "source": "Hacker News",
-   "date": "2026.12.03"
-  },
-  {
-   "title": "I wish we’d stop talking about how we’re going to cure cancer",
-   "link": "https://www.science.org/content/blog-post/stop-it-just-stop-it",
-   "source": "Hacker News",
-   "date": "2026.12.03"
-  },
-  {
-   "title": "Cloudflare will be fully post-quantum in 2027",
-   "link": "https://blog.cloudflare.com/project-quantum-leap/",
-   "source": "Hacker News",
-   "date": "2026.12.03"
   },
   {
    "title": "Quoting Matthew Prince",
@@ -68,12 +92,6 @@
    "date": "2026.12.03"
   },
   {
-   "title": "NSA advises immediate transition to post-quantum cryptography",
-   "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-   "source": "Hacker News",
-   "date": "2026.12.03"
-  },
-  {
    "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
    "link": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
    "source": "Simon Willison",
@@ -88,18 +106,6 @@
   {
    "title": "ty 1.0",
    "link": "https://simonwillison.net/2026/Dec/1/ty/",
-   "source": "Simon Willison",
-   "date": "2026.12.02"
-  },
-  {
-   "title": "AT Protocol: The Spaces Public Beta is Now Live",
-   "link": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
-   "source": "Simon Willison",
-   "date": "2026.12.02"
-  },
-  {
-   "title": "Quoting Josh Dunsterville",
-   "link": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
    "source": "Simon Willison",
    "date": "2026.12.02"
   },
@@ -164,12 +170,6 @@
    "date": "2026.11.05"
   },
   {
-   "title": "Modernizing North Korea’s 240 mm MLRS: Precision, Automation, and Extended Range",
-   "link": "https://www.38north.org/2026/11/modernizing-north-koreas-240-mm-mlrs-precision-automation-and-extended-range/",
-   "source": "38 North",
-   "date": "2026.11.03"
-  },
-  {
    "title": "How Nuclear Security Can Help Bring the US and China Together on AI",
    "link": "https://nonproliferation.org/how-nuclear-security-can-help-bring-the-us-and-china-together-on-ai/",
    "source": "CNS",
@@ -192,6 +192,12 @@
    "link": "https://nonproliferation.org/is-nuclear-cooperation-with-china-possible-is-it-desirable-revisited/",
    "source": "CNS",
    "date": "2026.10.13"
+  },
+  {
+   "title": "IAEA Completes International Physical Protection Advisory Service Mission in Thailand",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-completes-international-physical-protection-advisory-service-mission-in-thailand",
+   "source": "IAEA",
+   "date": ""
   },
   {
    "title": "IAEA Mission says Italy is Committed to Improving Regulatory Framework for Nuclear and Radiation Safety",
@@ -232,12 +238,6 @@
   {
    "title": "IAEA and Urenco Renew Partnership on Workforce Development, with Total Contributions Exceeding €1 Million",
    "link": "http://www.iaea.org/newscenter/news/iaea-and-urenco-renew-partnership-on-workforce-development-with-total-contributions-exceeding-eur1-million",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Follow-up Mission Reviews Finland’s Nuclear and Radiation Safety Framework and Radioactive Waste Management",
-   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-follow-up-mission-reviews-finlands-nuclear-and-radiation-safety-framework-and-radioactive-waste-management",
    "source": "IAEA",
    "date": ""
   }
