@@ -1,15 +1,69 @@
 {
- "updated": "2026.12.04 19:37",
+ "updated": "2026.12.05 11:51",
  "items": [
   {
-   "title": "Qwen4-35B-A3B",
-   "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+   "link": "https://simonwillison.net/2026/Dec/4/talk-python/",
+   "source": "Simon Willison",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
+   "link": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
+   "source": "Simon Willison",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "November sponsors-only newsletter",
+   "link": "https://simonwillison.net/2026/Dec/4/november/",
+   "source": "Simon Willison",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "Claude still falls for old jailbreak exploits",
+   "link": "https://spectrum.ieee.org/anthropic-ipo-security",
+   "source": "Hacker News",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "Into which trinitarian heresy hath ye fallen?",
+   "link": "https://blesswrong.com",
+   "source": "Hacker News",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+   "link": "https://an.dywa.ng/ecc.html",
+   "source": "Hacker News",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+   "link": "https://cleanyour.tv",
+   "source": "Hacker News",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "Got PQC?",
+   "link": "https://www.gotpqc.com",
    "source": "Hacker News",
    "date": "2026.12.04"
   },
   {
-   "title": "I quit big tech to build with AI",
-   "link": "https://drawsolve.com/blog/building-with-ai",
+   "title": "An OS with no threads: The Actor Model",
+   "link": "https://www.timdbg.com/posts/dbgos-actor-model/",
+   "source": "Hacker News",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "How I almost found the eMudhra d=4 Private Key",
+   "link": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+   "source": "Hacker News",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "Intellectual Debt After Generative AI",
+   "link": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
    "source": "Hacker News",
    "date": "2026.12.04"
   },
@@ -20,51 +74,15 @@
    "date": "2026.12.04"
   },
   {
-   "title": "macOS 27.3: New \"Accessibility\" Permission Warning",
-   "link": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
    "title": "North Korea Warms Up to China, but Broader Foreign Policy Alignment Remains Unclear",
    "link": "https://www.38north.org/2026/12/north-korea-warms-up-to-china-but-broader-foreign-policy-alignment-remains-unclear/",
    "source": "38 North",
    "date": "2026.12.04"
   },
   {
-   "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-   "link": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
    "title": "datasette-graphql 3.1a0",
    "link": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
    "source": "Simon Willison",
-   "date": "2026.12.04"
-  },
-  {
-   "title": "Post-quantum key exchange in Tailscale v1.106",
-   "link": "https://tailscale.com/blog/pqc-key-exchange",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
-   "title": "Prelude 9B open European model",
-   "link": "https://openeurollm.eu/blog/prelude-announcement",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
-   "title": "Rex is now available to everyone",
-   "link": "https://www.superlogical.com/updates/rex-available-to-everyone",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
-   "title": "Laravel for COBOL",
-   "link": "https://github.com/pihedy/laravel-cobol",
-   "source": "Hacker News",
    "date": "2026.12.04"
   },
   {
@@ -90,24 +108,6 @@
    "link": "https://simonwillison.net/2026/Dec/2/datasette/",
    "source": "Simon Willison",
    "date": "2026.12.03"
-  },
-  {
-   "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
-   "link": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
-   "source": "Simon Willison",
-   "date": "2026.12.02"
-  },
-  {
-   "title": "datasette 1.0a46",
-   "link": "https://simonwillison.net/2026/Dec/1/datasette-2/",
-   "source": "Simon Willison",
-   "date": "2026.12.02"
-  },
-  {
-   "title": "ty 1.0",
-   "link": "https://simonwillison.net/2026/Dec/1/ty/",
-   "source": "Simon Willison",
-   "date": "2026.12.02"
   },
   {
    "title": "Quick Take: Kim Jong Un Doubles Down on North Korea’s Nuclear Status Ahead of China Trip",
