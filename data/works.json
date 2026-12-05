@@ -1,5 +1,5 @@
 [
- {"title": "대전 맛집·명소 지도", "kind": "영상", "year": "2026", "url": "animation/daejeon-map/", "desc": "맛집·분식·베이커리·카페 100곳과 명소 22곳(대전 근교 포함)을 한 지도에 모았습니다. 핀이나 아이콘에 마우스를 올리면 그 자리에서 소개 영상이 재생됩니다.", "tags": ["지도", "생성형 AI"]},
+ {"title": "대전 맛집·명소 지도", "kind": "영상", "year": "2026", "url": "animation/daejeon-map/", "desc": "맛집·분식·베이커리·카페 100곳과 명소 27곳(대전 근교 포함)을 한 지도에 모았습니다. 핀이나 아이콘에 마우스를 올리면 그 자리에서 소개 영상이 재생됩니다.", "tags": ["지도", "생성형 AI"]},
  {"title": "훈민정음 읽기", "kind": "모션 그래픽", "year": "2026", "url": "hunminjeongeum.html", "desc": "훈민정음 언해본 서문을 여덟 장면, 약 34초로 읽는 움직이는 화면. 장면마다 다른 글자 효과로 옛글이 나타나고 아래에 현대어 풀이가 붙습니다.", "tags": ["옛한글", "HTML·Canvas"]},
  {"title": "모션 쇼릴", "kind": "홈페이지 디자인", "year": "2026", "url": "showreel.html", "desc": "프롬프트 하나로 만든 15초 쇼릴. MOTION · TIMING · SPACING · EASE · TYPE · SYSTEM 여섯 장면이 영상처럼 재생됩니다.", "tags": ["모션 그래픽", "HTML·CSS·JS"]},
  {"title": "키네틱 타입", "kind": "홈페이지 디자인", "year": "2026", "url": "kinetic.html", "desc": "KINETIC TYPE — 스크롤 속도에 반응해 흐르는 글자 줄. 빨리 내릴수록 글자가 기울고 흐려집니다.", "tags": ["모션 그래픽", "HTML·CSS·JS"]},
