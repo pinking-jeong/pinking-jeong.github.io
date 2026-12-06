@@ -1,6 +1,54 @@
 {
- "updated": "2026.12.05 11:51",
+ "updated": "2026.12.06 11:14",
  "items": [
+  {
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+   "link": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+   "source": "Simon Willison",
+   "date": "2026.12.06"
+  },
+  {
+   "title": "datasette-llm 0.2a0",
+   "link": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+   "source": "Simon Willison",
+   "date": "2026.12.06"
+  },
+  {
+   "title": "Quoting Joint statement from OpenAI and Anthropic",
+   "link": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+   "source": "Simon Willison",
+   "date": "2026.12.06"
+  },
+  {
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "source": "Hacker News",
+   "date": "2026.12.06"
+  },
+  {
+   "title": "Mistral Vibe: The coding agent for chonky codebases",
+   "link": "https://mistral.ai/products/vibe/",
+   "source": "Hacker News",
+   "date": "2026.12.06"
+  },
+  {
+   "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+   "link": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+   "source": "Hacker News",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "Your Attention Costs $100k",
+   "link": "https://tornikeo.com/your-attention-costs-100k/",
+   "source": "Hacker News",
+   "date": "2026.12.05"
+  },
+  {
+   "title": "Quoting Lawrence Lessig",
+   "link": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+   "source": "Simon Willison",
+   "date": "2026.12.05"
+  },
   {
    "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
    "link": "https://simonwillison.net/2026/Dec/4/talk-python/",
@@ -20,54 +68,6 @@
    "date": "2026.12.05"
   },
   {
-   "title": "Claude still falls for old jailbreak exploits",
-   "link": "https://spectrum.ieee.org/anthropic-ipo-security",
-   "source": "Hacker News",
-   "date": "2026.12.05"
-  },
-  {
-   "title": "Into which trinitarian heresy hath ye fallen?",
-   "link": "https://blesswrong.com",
-   "source": "Hacker News",
-   "date": "2026.12.05"
-  },
-  {
-   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-   "link": "https://an.dywa.ng/ecc.html",
-   "source": "Hacker News",
-   "date": "2026.12.05"
-  },
-  {
-   "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
-   "link": "https://cleanyour.tv",
-   "source": "Hacker News",
-   "date": "2026.12.05"
-  },
-  {
-   "title": "Got PQC?",
-   "link": "https://www.gotpqc.com",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
-   "title": "An OS with no threads: The Actor Model",
-   "link": "https://www.timdbg.com/posts/dbgos-actor-model/",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
-   "title": "How I almost found the eMudhra d=4 Private Key",
-   "link": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
-   "title": "Intellectual Debt After Generative AI",
-   "link": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
-   "source": "Hacker News",
-   "date": "2026.12.04"
-  },
-  {
    "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
    "link": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
    "source": "Simon Willison",
@@ -80,34 +80,10 @@
    "date": "2026.12.04"
   },
   {
-   "title": "datasette-graphql 3.1a0",
-   "link": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
-   "source": "Simon Willison",
-   "date": "2026.12.04"
-  },
-  {
    "title": "Bridging Friendship and Friction: The Strategic Complexities of North Korea-China Relations",
    "link": "https://www.38north.org/2026/12/bridging-friendship-and-friction-the-strategic-complexities-of-north-korea-china-relations/",
    "source": "38 North",
    "date": "2026.12.04"
-  },
-  {
-   "title": "Quoting Matthew Prince",
-   "link": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
-   "source": "Simon Willison",
-   "date": "2026.12.03"
-  },
-  {
-   "title": "Datasette Charts: Datasette Advent Day 2",
-   "link": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
-   "source": "Simon Willison",
-   "date": "2026.12.03"
-  },
-  {
-   "title": "datasette 1.0a47",
-   "link": "https://simonwillison.net/2026/Dec/2/datasette/",
-   "source": "Simon Willison",
-   "date": "2026.12.03"
   },
   {
    "title": "Quick Take: Kim Jong Un Doubles Down on North Korea’s Nuclear Status Ahead of China Trip",
@@ -194,6 +170,12 @@
    "date": "2026.10.13"
   },
   {
+   "title": "Update 378 – IAEA Director General Statement on Situation in Ukraine",
+   "link": "http://www.iaea.org/newscenter/pressreleases/update-378-iaea-director-general-statement-on-situation-in-ukraine",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
    "title": "IAEA Completes International Physical Protection Advisory Service Mission in Thailand",
    "link": "http://www.iaea.org/newscenter/pressreleases/iaea-completes-international-physical-protection-advisory-service-mission-in-thailand",
    "source": "IAEA",
@@ -226,12 +208,6 @@
   {
    "title": "IAEA and International Laboratories Confirm Marine Monitoring Data Reported by Japan under Additional Measures",
    "link": "http://www.iaea.org/newscenter/pressreleases/iaea-and-international-laboratories-confirm-marine-monitoring-data-reported-by-japan-under-additional-measures",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA and Urenco Renew Partnership on Workforce Development, with Total Contributions Exceeding €1 Million",
-   "link": "http://www.iaea.org/newscenter/news/iaea-and-urenco-renew-partnership-on-workforce-development-with-total-contributions-exceeding-eur1-million",
    "source": "IAEA",
    "date": ""
   },
