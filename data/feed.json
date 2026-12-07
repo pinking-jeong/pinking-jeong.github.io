@@ -1,8 +1,50 @@
 {
- "updated": "2026.12.06 11:14",
+ "updated": "2026.12.07 11:26",
  "items": [
   {
-   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+   "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+   "link": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+   "source": "Simon Willison",
+   "date": "2026.12.07"
+  },
+  {
+   "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+   "link": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+   "source": "Hacker News",
+   "date": "2026.12.07"
+  },
+  {
+   "title": "Cracking the cryptogram in a Zürich law firm's window",
+   "link": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+   "source": "Hacker News",
+   "date": "2026.12.07"
+  },
+  {
+   "title": "Making open-source models reliable research assistants for mathematicians",
+   "link": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "source": "Hacker News",
+   "date": "2026.12.07"
+  },
+  {
+   "title": "LLM UI smells and how to avoid them",
+   "link": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+   "source": "Hacker News",
+   "date": "2026.12.06"
+  },
+  {
+   "title": "Local models are good enough now",
+   "link": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+   "source": "Hacker News",
+   "date": "2026.12.06"
+  },
+  {
+   "title": "The bitter lesson for agent memory",
+   "link": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "source": "Hacker News",
+   "date": "2026.12.06"
+  },
+  {
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
    "link": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
    "source": "Simon Willison",
    "date": "2026.12.06"
@@ -18,30 +60,6 @@
    "link": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
    "source": "Simon Willison",
    "date": "2026.12.06"
-  },
-  {
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "link": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "source": "Hacker News",
-   "date": "2026.12.06"
-  },
-  {
-   "title": "Mistral Vibe: The coding agent for chonky codebases",
-   "link": "https://mistral.ai/products/vibe/",
-   "source": "Hacker News",
-   "date": "2026.12.06"
-  },
-  {
-   "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
-   "link": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
-   "source": "Hacker News",
-   "date": "2026.12.05"
-  },
-  {
-   "title": "Your Attention Costs $100k",
-   "link": "https://tornikeo.com/your-attention-costs-100k/",
-   "source": "Hacker News",
-   "date": "2026.12.05"
   },
   {
    "title": "Quoting Lawrence Lessig",
@@ -68,12 +86,6 @@
    "date": "2026.12.05"
   },
   {
-   "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
-   "link": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
-   "source": "Simon Willison",
-   "date": "2026.12.04"
-  },
-  {
    "title": "North Korea Warms Up to China, but Broader Foreign Policy Alignment Remains Unclear",
    "link": "https://www.38north.org/2026/12/north-korea-warms-up-to-china-but-broader-foreign-policy-alignment-remains-unclear/",
    "source": "38 North",
@@ -84,6 +96,18 @@
    "link": "https://www.38north.org/2026/12/bridging-friendship-and-friction-the-strategic-complexities-of-north-korea-china-relations/",
    "source": "38 North",
    "date": "2026.12.04"
+  },
+  {
+   "title": "I randomly started caring about coconut water",
+   "link": "https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html",
+   "source": "Hacker News",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "How Hot Are Mitochondria?",
+   "link": "https://matthewleighton.substack.com/p/how-hot-are-mitochondria",
+   "source": "Hacker News",
+   "date": "2026.12.02"
   },
   {
    "title": "Quick Take: Kim Jong Un Doubles Down on North Korea’s Nuclear Status Ahead of China Trip",
