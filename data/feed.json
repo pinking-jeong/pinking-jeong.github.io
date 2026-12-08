@@ -1,47 +1,83 @@
 {
- "updated": "2026.12.07 11:26",
+ "updated": "2026.12.08 16:03",
  "items": [
+  {
+   "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+   "link": "https://simonwillison.net/2026/Dec/7/llm/",
+   "source": "Simon Willison",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "link": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+   "link": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+   "link": "https://cohere.com/blog/transcribe-2",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "Thank You HN: Six Years of Mathematics",
+   "link": "https://news.ycombinator.com/item?id=50798828",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "Ask HN: Is learning a waste of time?",
+   "link": "https://news.ycombinator.com/item?id=50797973",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "They are vibecoding in the field",
+   "link": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "Small acts of kindness matter more than you think (2023)",
+   "link": "https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "Tesla and SpaceX end talks over merger",
+   "link": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+   "source": "Hacker News",
+   "date": "2026.12.07"
+  },
+  {
+   "title": "Critical Vulnerability Chain in TeamViewer Clients",
+   "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+   "source": "Hacker News",
+   "date": "2026.12.07"
+  },
+  {
+   "title": "datasette-llm 0.3a0",
+   "link": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+   "source": "Simon Willison",
+   "date": "2026.12.07"
+  },
+  {
+   "title": "LLM UI Smells & How to Avoid Them",
+   "link": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+   "source": "Simon Willison",
+   "date": "2026.12.07"
+  },
   {
    "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
    "link": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
    "source": "Simon Willison",
    "date": "2026.12.07"
-  },
-  {
-   "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
-   "link": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
-   "source": "Hacker News",
-   "date": "2026.12.07"
-  },
-  {
-   "title": "Cracking the cryptogram in a Zürich law firm's window",
-   "link": "https://www.dogatekin.com/blog/zurich-cryptogram/",
-   "source": "Hacker News",
-   "date": "2026.12.07"
-  },
-  {
-   "title": "Making open-source models reliable research assistants for mathematicians",
-   "link": "https://hy.tencent.ai/research/hymath?langVersion=en",
-   "source": "Hacker News",
-   "date": "2026.12.07"
-  },
-  {
-   "title": "LLM UI smells and how to avoid them",
-   "link": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-   "source": "Hacker News",
-   "date": "2026.12.06"
-  },
-  {
-   "title": "Local models are good enough now",
-   "link": "https://www.potluria.com/blog/local-models-are-good-enough-now",
-   "source": "Hacker News",
-   "date": "2026.12.06"
-  },
-  {
-   "title": "The bitter lesson for agent memory",
-   "link": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-   "source": "Hacker News",
-   "date": "2026.12.06"
   },
   {
    "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
@@ -62,30 +98,6 @@
    "date": "2026.12.06"
   },
   {
-   "title": "Quoting Lawrence Lessig",
-   "link": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
-   "source": "Simon Willison",
-   "date": "2026.12.05"
-  },
-  {
-   "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
-   "link": "https://simonwillison.net/2026/Dec/4/talk-python/",
-   "source": "Simon Willison",
-   "date": "2026.12.05"
-  },
-  {
-   "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
-   "link": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
-   "source": "Simon Willison",
-   "date": "2026.12.05"
-  },
-  {
-   "title": "November sponsors-only newsletter",
-   "link": "https://simonwillison.net/2026/Dec/4/november/",
-   "source": "Simon Willison",
-   "date": "2026.12.05"
-  },
-  {
    "title": "North Korea Warms Up to China, but Broader Foreign Policy Alignment Remains Unclear",
    "link": "https://www.38north.org/2026/12/north-korea-warms-up-to-china-but-broader-foreign-policy-alignment-remains-unclear/",
    "source": "38 North",
@@ -96,18 +108,6 @@
    "link": "https://www.38north.org/2026/12/bridging-friendship-and-friction-the-strategic-complexities-of-north-korea-china-relations/",
    "source": "38 North",
    "date": "2026.12.04"
-  },
-  {
-   "title": "I randomly started caring about coconut water",
-   "link": "https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html",
-   "source": "Hacker News",
-   "date": "2026.12.02"
-  },
-  {
-   "title": "How Hot Are Mitochondria?",
-   "link": "https://matthewleighton.substack.com/p/how-hot-are-mitochondria",
-   "source": "Hacker News",
-   "date": "2026.12.02"
   },
   {
    "title": "Quick Take: Kim Jong Un Doubles Down on North Korea’s Nuclear Status Ahead of China Trip",
