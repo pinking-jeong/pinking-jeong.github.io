@@ -1,6 +1,84 @@
 {
- "updated": "2026.12.08 16:03",
+ "updated": "2026.12.09 14:33",
  "items": [
+  {
+   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+   "link": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+   "source": "Simon Willison",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "The Datasette JSON API (Datasette Advent Day 8)",
+   "link": "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/",
+   "source": "Simon Willison",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "Earshot: speech to text that stays on your device",
+   "link": "https://simonwillison.net/2026/Dec/8/earshot/",
+   "source": "Simon Willison",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "After the Lead Detonation in Iowa",
+   "link": "https://www.science.org/content/blog-post/after-lead-detonation-iowa",
+   "source": "Hacker News",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "Vega",
+   "link": "https://www.nianticspatial.com/blog/vega",
+   "source": "Hacker News",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "Quoting Anthropic",
+   "link": "https://simonwillison.net/2026/Dec/8/anthropic/",
+   "source": "Simon Willison",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "“We Shall Outlast Them” named a Best Book of 2026 by Financial Times and Foreign Affairs",
+   "link": "https://nonproliferation.org/we-shall-outlast-them-named-a-best-book-of-2026-by-financial-times-and-foreign-affairs/",
+   "source": "CNS",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "Nano Banana 3",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "source": "Hacker News",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "State of AI, 2026",
+   "link": "https://openrouter.ai/state-of-ai/2026",
+   "source": "Hacker News",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "The EU is sneaking Chat Control through the backdoor",
+   "link": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+   "source": "Hacker News",
+   "date": "2026.12.09"
+  },
+  {
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "link": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "Ask HN: I'm burned out",
+   "link": "https://news.ycombinator.com/item?id=50808749",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
+  {
+   "title": "Security Update Regarding HashiCorp CI Systems",
+   "link": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+   "source": "Hacker News",
+   "date": "2026.12.08"
+  },
   {
    "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
    "link": "https://simonwillison.net/2026/Dec/7/llm/",
@@ -14,54 +92,6 @@
    "date": "2026.12.08"
   },
   {
-   "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
-   "link": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
-   "source": "Hacker News",
-   "date": "2026.12.08"
-  },
-  {
-   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
-   "link": "https://cohere.com/blog/transcribe-2",
-   "source": "Hacker News",
-   "date": "2026.12.08"
-  },
-  {
-   "title": "Thank You HN: Six Years of Mathematics",
-   "link": "https://news.ycombinator.com/item?id=50798828",
-   "source": "Hacker News",
-   "date": "2026.12.08"
-  },
-  {
-   "title": "Ask HN: Is learning a waste of time?",
-   "link": "https://news.ycombinator.com/item?id=50797973",
-   "source": "Hacker News",
-   "date": "2026.12.08"
-  },
-  {
-   "title": "They are vibecoding in the field",
-   "link": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
-   "source": "Hacker News",
-   "date": "2026.12.08"
-  },
-  {
-   "title": "Small acts of kindness matter more than you think (2023)",
-   "link": "https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap",
-   "source": "Hacker News",
-   "date": "2026.12.08"
-  },
-  {
-   "title": "Tesla and SpaceX end talks over merger",
-   "link": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
-   "source": "Hacker News",
-   "date": "2026.12.07"
-  },
-  {
-   "title": "Critical Vulnerability Chain in TeamViewer Clients",
-   "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
-   "source": "Hacker News",
-   "date": "2026.12.07"
-  },
-  {
    "title": "datasette-llm 0.3a0",
    "link": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
    "source": "Simon Willison",
@@ -72,30 +102,6 @@
    "link": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
    "source": "Simon Willison",
    "date": "2026.12.07"
-  },
-  {
-   "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
-   "link": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
-   "source": "Simon Willison",
-   "date": "2026.12.07"
-  },
-  {
-   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
-   "link": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
-   "source": "Simon Willison",
-   "date": "2026.12.06"
-  },
-  {
-   "title": "datasette-llm 0.2a0",
-   "link": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
-   "source": "Simon Willison",
-   "date": "2026.12.06"
-  },
-  {
-   "title": "Quoting Joint statement from OpenAI and Anthropic",
-   "link": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
-   "source": "Simon Willison",
-   "date": "2026.12.06"
   },
   {
    "title": "North Korea Warms Up to China, but Broader Foreign Policy Alignment Remains Unclear",
@@ -184,12 +190,6 @@
   {
    "title": "Author Talk: Hanna Notte —We Shall Outlast Them: Putin’s Global Campaign to Defeat the West",
    "link": "https://nonproliferation.org/author-talk-hanna-notte-we-shall-outlast-them-putins-global-campaign-to-defeat-the-west/",
-   "source": "CNS",
-   "date": "2026.10.13"
-  },
-  {
-   "title": "Is Nuclear Cooperation with China Possible? Is It Desirable? Revisited.",
-   "link": "https://nonproliferation.org/is-nuclear-cooperation-with-china-possible-is-it-desirable-revisited/",
    "source": "CNS",
    "date": "2026.10.13"
   },
