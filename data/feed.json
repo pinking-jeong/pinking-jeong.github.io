@@ -1,16 +1,82 @@
 {
- "updated": "2026.12.10 18:25",
+ "updated": "2026.12.11 19:52",
  "items": [
+  {
+   "title": "Unpatched critical vulnerabilities in orjson",
+   "link": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+   "source": "Simon Willison",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "Is your son an open source AI hacker?",
+   "link": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
+   "link": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+   "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+   "source": "Simon Willison",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "sqlite-utils 4.3",
+   "link": "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+   "source": "Simon Willison",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "Bring back netbooks please",
+   "link": "https://jetgirl.art/bring-back-netbooks-please/",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "GitLab pushes a prompt injection to every instance",
+   "link": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "Attention really is all you need",
+   "link": "https://nickalexander.org/attention-really-is-all-you-need.html",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "North Korea’s Conventional Weapons Modernization: Implications for Its Nuclear Posture",
+   "link": "https://www.38north.org/2026/12/north-koreas-conventional-weapons-modernization-implications-for-its-nuclear-posture/",
+   "source": "38 North",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "The vulnerability flood is 40 years of technical debt [pdf]",
+   "link": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "Evangelion UI",
+   "link": "https://www.ff.bio/ui/evangelion",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
+  {
+   "title": "Gemini Transcribe 1",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
   {
    "title": "Quoting Claude Model 4",
    "link": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
    "source": "Simon Willison",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "A bill to provide for federal oversight of frontier AI [pdf]",
-   "link": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
-   "source": "Hacker News",
    "date": "2026.12.10"
   },
   {
@@ -36,66 +102,6 @@
    "link": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
    "source": "Simon Willison",
    "date": "2026.12.10"
-  },
-  {
-   "title": "Olo – A whole desktop for Linux, in the spirit of BeOS",
-   "link": "https://olo-desktop.com/",
-   "source": "Hacker News",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "After Oakland installed classroom air purifiers, kids missed less school",
-   "link": "https://oaklandside.org/2026/12/04/after-oakland-installed-classroom-air-purifiers-kids-missed-less-school/",
-   "source": "Hacker News",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "LibreOffice downloads and donations surge as Europe grows wary of US tech",
-   "link": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394",
-   "source": "Hacker News",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
-   "link": "https://twitter.com/i/trending/2130681329087906197",
-   "source": "Hacker News",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "The internet needs new locks. Don't let NSA pick them",
-   "link": "https://soghoian.net/blog/internet-needs-new-locks/",
-   "source": "Hacker News",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "Theta – A foundation model trained on neural network weights directly",
-   "link": "https://weightspacelabs.ai/theta/",
-   "source": "Hacker News",
-   "date": "2026.12.09"
-  },
-  {
-   "title": "Ask HN: What are the best resources/examples for writing well?",
-   "link": "https://news.ycombinator.com/item?id=50820868",
-   "source": "Hacker News",
-   "date": "2026.12.09"
-  },
-  {
-   "title": "datasette 1.0a48",
-   "link": "https://simonwillison.net/2026/Dec/9/datasette/",
-   "source": "Simon Willison",
-   "date": "2026.12.09"
-  },
-  {
-   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
-   "link": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
-   "source": "Simon Willison",
-   "date": "2026.12.09"
-  },
-  {
-   "title": "The Datasette JSON API (Datasette Advent Day 8)",
-   "link": "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/",
-   "source": "Simon Willison",
-   "date": "2026.12.09"
   },
   {
    "title": "“We Shall Outlast Them” named a Best Book of 2026 by Financial Times and Foreign Affairs",
@@ -170,12 +176,6 @@
    "date": "2026.11.06"
   },
   {
-   "title": "Soft Reveal of New North Korean Stealth Strategic UAV",
-   "link": "https://www.38north.org/2026/11/soft-reveal-of-new-north-korean-stealth-strategic-uav/",
-   "source": "38 North",
-   "date": "2026.11.05"
-  },
-  {
    "title": "How Nuclear Security Can Help Bring the US and China Together on AI",
    "link": "https://nonproliferation.org/how-nuclear-security-can-help-bring-the-us-and-china-together-on-ai/",
    "source": "CNS",
@@ -192,6 +192,24 @@
    "link": "https://nonproliferation.org/author-talk-hanna-notte-we-shall-outlast-them-putins-global-campaign-to-defeat-the-west/",
    "source": "CNS",
    "date": "2026.10.13"
+  },
+  {
+   "title": "Update 379 – IAEA Director General Statement on Situation in Ukraine",
+   "link": "http://www.iaea.org/newscenter/pressreleases/update-379-iaea-director-general-statement-on-situation-in-ukraine",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "Young People Talk Nuclear Careers with the IAEA at UN Youth Townhall",
+   "link": "http://www.iaea.org/newscenter/news/young-people-talk-nuclear-careers-with-the-iaea-at-un-youth-townhall",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA Concludes Operational Safety Review at France’s Saint-Laurent Nuclear Power Plant",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-concludes-operational-safety-review-at-frances-saint-laurent-nuclear-power-plant",
+   "source": "IAEA",
+   "date": ""
   },
   {
    "title": "Update 378 – IAEA Director General Statement on Situation in Ukraine",
@@ -220,24 +238,6 @@
   {
    "title": "IAEA Uses Nuclear Science to Assess Nepal’s Water Resources After Devastating Floods",
    "link": "http://www.iaea.org/newscenter/pressreleases/iaea-uses-nuclear-science-to-assess-nepals-water-resources-after-devastating-floods",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA ATLAS Initiative Holds First Steering Committee Meeting amid Strong International Participation",
-   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-atlas-initiative-holds-first-steering-committee-meeting-amid-strong-international-participation",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA and International Laboratories Confirm Marine Monitoring Data Reported by Japan under Additional Measures",
-   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-and-international-laboratories-confirm-marine-monitoring-data-reported-by-japan-under-additional-measures",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA and Urenco Renew Partnership on Workforce Development, with Total Contributions Exceeding €1 Million",
-   "link": "http://www.iaea.org/newscenter/news/iaea-and-urenco-renew-partnership-on-workforce-development-with-total-contributions-exceeding-eur1-million",
    "source": "IAEA",
    "date": ""
   }
