@@ -1,22 +1,88 @@
 {
- "updated": "2026.12.11 19:52",
+ "updated": "2026.12.12 19:58",
  "items": [
+  {
+   "title": "Happy Holidays and Happy New Year 2026",
+   "link": "https://nonproliferation.org/happy-holidays-and-happy-new-year-2026/",
+   "source": "CNS",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "Closing Pathways to the Bomb: Layered Verification, Irreversible Nuclear Disarmament, and the Problem of Nuclear Latency",
+   "link": "https://nonproliferation.org/closing-pathways-to-the-bomb-layered-verification-irreversible-nuclear-disarmament-and-the-problem-of-nuclear-latency/",
+   "source": "CNS",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+   "link": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+   "source": "Simon Willison",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "Cosmopolitan v5.0",
+   "link": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
+   "source": "Hacker News",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "GPT-6.3 Astra",
+   "link": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+   "source": "Simon Willison",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "Detecting unreported random number generation in scientific papers",
+   "link": "https://moreisdifferent.blog/p/detecting-random-number-generator",
+   "source": "Hacker News",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "Portable Markdown – A PDF Alternative",
+   "link": "https://portablemarkdown.com",
+   "source": "Hacker News",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "datasette-graphql 3.2a0",
+   "link": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+   "source": "Simon Willison",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+   "link": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+   "source": "Hacker News",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "GPT-6.3 Astra",
+   "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "source": "Hacker News",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "Jank is being renamed to ClojureNative",
+   "link": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
+   "source": "Hacker News",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "The Diplomacy of Gratitude: Wartime Memory in North Korea–Vietnam Relations",
+   "link": "https://www.38north.org/2026/12/the-diplomacy-of-gratitude-wartime-memory-in-north-korea-vietnam-relations/",
+   "source": "38 North",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "A Statement from Cryptography Researchers",
+   "link": "https://cryptography-letter.ai",
+   "source": "Hacker News",
+   "date": "2026.12.11"
+  },
   {
    "title": "Unpatched critical vulnerabilities in orjson",
    "link": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
    "source": "Simon Willison",
-   "date": "2026.12.11"
-  },
-  {
-   "title": "Is your son an open source AI hacker?",
-   "link": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
-   "source": "Hacker News",
-   "date": "2026.12.11"
-  },
-  {
-   "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
-   "link": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
-   "source": "Hacker News",
    "date": "2026.12.11"
   },
   {
@@ -32,45 +98,9 @@
    "date": "2026.12.11"
   },
   {
-   "title": "Bring back netbooks please",
-   "link": "https://jetgirl.art/bring-back-netbooks-please/",
-   "source": "Hacker News",
-   "date": "2026.12.11"
-  },
-  {
-   "title": "GitLab pushes a prompt injection to every instance",
-   "link": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
-   "source": "Hacker News",
-   "date": "2026.12.11"
-  },
-  {
-   "title": "Attention really is all you need",
-   "link": "https://nickalexander.org/attention-really-is-all-you-need.html",
-   "source": "Hacker News",
-   "date": "2026.12.11"
-  },
-  {
    "title": "North Korea’s Conventional Weapons Modernization: Implications for Its Nuclear Posture",
    "link": "https://www.38north.org/2026/12/north-koreas-conventional-weapons-modernization-implications-for-its-nuclear-posture/",
    "source": "38 North",
-   "date": "2026.12.11"
-  },
-  {
-   "title": "The vulnerability flood is 40 years of technical debt [pdf]",
-   "link": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
-   "source": "Hacker News",
-   "date": "2026.12.11"
-  },
-  {
-   "title": "Evangelion UI",
-   "link": "https://www.ff.bio/ui/evangelion",
-   "source": "Hacker News",
-   "date": "2026.12.11"
-  },
-  {
-   "title": "Gemini Transcribe 1",
-   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-   "source": "Hacker News",
    "date": "2026.12.11"
   },
   {
@@ -82,24 +112,6 @@
   {
    "title": "PSF Fundraiser campaign for 2026",
    "link": "https://simonwillison.net/2026/Dec/10/donate/",
-   "source": "Simon Willison",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
-   "link": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
-   "source": "Simon Willison",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "datasette-llama-server-mac 1.1.1a0",
-   "link": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/",
-   "source": "Simon Willison",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "datasette-llama-server 0.1a0",
-   "link": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
    "source": "Simon Willison",
    "date": "2026.12.10"
   },
@@ -152,12 +164,6 @@
    "date": "2026.11.18"
   },
   {
-   "title": "The Choe Hyon, North Korean Navy Surface Ship, and Its Strategic Implications",
-   "link": "https://www.38north.org/2026/11/the-choe-hyon-north-korean-navy-surface-ship-and-its-strategic-implications/",
-   "source": "38 North",
-   "date": "2026.11.11"
-  },
-  {
    "title": "Nuclear Policy, What Could Go Wrong?",
    "link": "https://nonproliferation.org/nuclear-policy-what-could-go-wrong/",
    "source": "CNS",
@@ -182,16 +188,22 @@
    "date": "2026.10.24"
   },
   {
-   "title": "Now Accepting Applications: Intensive Course on Radiological Security for Policy Students and Professionals",
-   "link": "https://nonproliferation.org/intensive-course-on-radiological-security-for-policy-students-and-professionals/",
-   "source": "CNS",
-   "date": "2026.10.20"
+   "title": "Japan’s ALPS-Treated Water Discharge Continues to Comply with International Safety Standards, IAEA Task Force Mission Confirms",
+   "link": "http://www.iaea.org/newscenter/pressreleases/japans-alps-treated-water-discharge-continues-to-comply-with-international-safety-standards-iaea-task-force-mission-confirms",
+   "source": "IAEA",
+   "date": ""
   },
   {
-   "title": "Author Talk: Hanna Notte —We Shall Outlast Them: Putin’s Global Campaign to Defeat the West",
-   "link": "https://nonproliferation.org/author-talk-hanna-notte-we-shall-outlast-them-putins-global-campaign-to-defeat-the-west/",
-   "source": "CNS",
-   "date": "2026.10.13"
+   "title": "IAEA Sees Commitment to Operational Safety at Russian Federation's Novovoronezh Nuclear Power Plant",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-sees-commitment-to-operational-safety-at-russian-federations-novovoronezh-nuclear-power-plant",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA Mission to Indonesia Finds Sustained Commitment to Strengthening Nuclear Security",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-mission-to-indonesia-finds-sustained-commitment-to-strengthening-nuclear-security",
+   "source": "IAEA",
+   "date": ""
   },
   {
    "title": "Update 379 – IAEA Director General Statement on Situation in Ukraine",
@@ -220,24 +232,6 @@
   {
    "title": "IAEA Completes International Physical Protection Advisory Service Mission in Thailand",
    "link": "http://www.iaea.org/newscenter/pressreleases/iaea-completes-international-physical-protection-advisory-service-mission-in-thailand",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Mission says Italy is Committed to Improving Regulatory Framework for Nuclear and Radiation Safety",
-   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-mission-says-italy-is-committed-to-improving-regulatory-framework-for-nuclear-and-radiation-safety",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "Women in Nuclear: China Hosts IAEA Lise Meitner Programme",
-   "link": "http://www.iaea.org/newscenter/news/women-in-nuclear-china-hosts-iaea-lise-meitner-programme",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Uses Nuclear Science to Assess Nepal’s Water Resources After Devastating Floods",
-   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-uses-nuclear-science-to-assess-nepals-water-resources-after-devastating-floods",
    "source": "IAEA",
    "date": ""
   }
