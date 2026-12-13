@@ -1,6 +1,60 @@
 {
- "updated": "2026.12.12 19:58",
+ "updated": "2026.12.13 18:04",
  "items": [
+  {
+   "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
+   "link": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
+   "source": "Simon Willison",
+   "date": "2026.12.13"
+  },
+  {
+   "title": "datasette-auth-atproto 0.1",
+   "link": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
+   "source": "Simon Willison",
+   "date": "2026.12.13"
+  },
+  {
+   "title": "The extended Riemann hypothesis",
+   "link": "https://math.mit.edu/~drew/erh/",
+   "source": "Hacker News",
+   "date": "2026.12.13"
+  },
+  {
+   "title": "I found re-used images in Alzheimer's papers",
+   "link": "https://science.caseyhandmer.com/alzheimers/",
+   "source": "Hacker News",
+   "date": "2026.12.13"
+  },
+  {
+   "title": "The abc conjecture [pdf]",
+   "link": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+   "source": "Hacker News",
+   "date": "2026.12.13"
+  },
+  {
+   "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+   "link": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+   "source": "Hacker News",
+   "date": "2026.12.13"
+  },
+  {
+   "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
+   "link": "https://github.com/McFredward/TableTop-Beamer",
+   "source": "Hacker News",
+   "date": "2026.12.13"
+  },
+  {
+   "title": "Ask HN: What are your favorite niche books?",
+   "link": "https://news.ycombinator.com/item?id=50865757",
+   "source": "Hacker News",
+   "date": "2026.12.12"
+  },
+  {
+   "title": "How Diplomats See the World",
+   "link": "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
+   "source": "Hacker News",
+   "date": "2026.12.12"
+  },
   {
    "title": "Happy Holidays and Happy New Year 2026",
    "link": "https://nonproliferation.org/happy-holidays-and-happy-new-year-2026/",
@@ -20,27 +74,9 @@
    "date": "2026.12.12"
   },
   {
-   "title": "Cosmopolitan v5.0",
-   "link": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
-   "source": "Hacker News",
-   "date": "2026.12.12"
-  },
-  {
    "title": "GPT-6.3 Astra",
    "link": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
    "source": "Simon Willison",
-   "date": "2026.12.12"
-  },
-  {
-   "title": "Detecting unreported random number generation in scientific papers",
-   "link": "https://moreisdifferent.blog/p/detecting-random-number-generator",
-   "source": "Hacker News",
-   "date": "2026.12.12"
-  },
-  {
-   "title": "Portable Markdown – A PDF Alternative",
-   "link": "https://portablemarkdown.com",
-   "source": "Hacker News",
    "date": "2026.12.12"
   },
   {
@@ -50,34 +86,10 @@
    "date": "2026.12.12"
   },
   {
-   "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-   "link": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-   "source": "Hacker News",
-   "date": "2026.12.12"
-  },
-  {
-   "title": "GPT-6.3 Astra",
-   "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
-   "source": "Hacker News",
-   "date": "2026.12.12"
-  },
-  {
-   "title": "Jank is being renamed to ClojureNative",
-   "link": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
-   "source": "Hacker News",
-   "date": "2026.12.12"
-  },
-  {
    "title": "The Diplomacy of Gratitude: Wartime Memory in North Korea–Vietnam Relations",
    "link": "https://www.38north.org/2026/12/the-diplomacy-of-gratitude-wartime-memory-in-north-korea-vietnam-relations/",
    "source": "38 North",
    "date": "2026.12.12"
-  },
-  {
-   "title": "A Statement from Cryptography Researchers",
-   "link": "https://cryptography-letter.ai",
-   "source": "Hacker News",
-   "date": "2026.12.11"
   },
   {
    "title": "Unpatched critical vulnerabilities in orjson",
@@ -102,18 +114,6 @@
    "link": "https://www.38north.org/2026/12/north-koreas-conventional-weapons-modernization-implications-for-its-nuclear-posture/",
    "source": "38 North",
    "date": "2026.12.11"
-  },
-  {
-   "title": "Quoting Claude Model 4",
-   "link": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
-   "source": "Simon Willison",
-   "date": "2026.12.10"
-  },
-  {
-   "title": "PSF Fundraiser campaign for 2026",
-   "link": "https://simonwillison.net/2026/Dec/10/donate/",
-   "source": "Simon Willison",
-   "date": "2026.12.10"
   },
   {
    "title": "“We Shall Outlast Them” named a Best Book of 2026 by Financial Times and Foreign Affairs",
