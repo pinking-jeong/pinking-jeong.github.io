@@ -1,11 +1,71 @@
 {
- "updated": "2026.12.14 18:28",
+ "updated": "2026.12.16 00:21",
  "items": [
   {
-   "title": "Young viewers are losing interest in AI-made content",
-   "link": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
+   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+   "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
    "source": "Hacker News",
-   "date": "2026.12.14"
+   "date": "2026.12.15"
+  },
+  {
+   "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
+   "link": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+   "source": "Simon Willison",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "Quoting Sarah Drasner",
+   "link": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
+   "source": "Simon Willison",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "sqlite-utils 4.4",
+   "link": "https://simonwillison.net/2026/Dec/14/sqlite-utils/",
+   "source": "Simon Willison",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+   "link": "https://github.com/ds-kimi/keytremor",
+   "source": "Hacker News",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "Technical Review at Oxide",
+   "link": "https://rfd.shared.oxide.computer/rfd/0801",
+   "source": "Hacker News",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "I got hacked and now treat local security with more care",
+   "link": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
+   "source": "Hacker News",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "Skydive",
+   "link": "https://openai.com/index/meet-skydive/",
+   "source": "Hacker News",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "Permission received from Arm to keep running this site",
+   "link": "https://arm.jonpalmisc.com/?date=20261214",
+   "source": "Hacker News",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "No home",
+   "link": "https://ethanmarcotte.com/wrote/no-home/",
+   "source": "Hacker News",
+   "date": "2026.12.15"
+  },
+  {
+   "title": "I cut GTA Online loading times by 70% (2021)",
+   "link": "https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/",
+   "source": "Hacker News",
+   "date": "2026.12.15"
   },
   {
    "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
@@ -14,40 +74,10 @@
    "date": "2026.12.14"
   },
   {
-   "title": "I’m leaving Canonical and planning to support open source software in Namibia",
-   "link": "https://vurt.org/articles/leaving-canonical/",
-   "source": "Hacker News",
-   "date": "2026.12.14"
-  },
-  {
    "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
    "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
    "source": "Simon Willison",
    "date": "2026.12.14"
-  },
-  {
-   "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
-   "link": "https://gravitylinux.org/blog/m4-release/",
-   "source": "Hacker News",
-   "date": "2026.12.14"
-  },
-  {
-   "title": "First steps on a new server",
-   "link": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
-   "source": "Hacker News",
-   "date": "2026.12.13"
-  },
-  {
-   "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
-   "link": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
-   "source": "Hacker News",
-   "date": "2026.12.13"
-  },
-  {
-   "title": "Ask HN: Best podcasts of 2026?",
-   "link": "https://news.ycombinator.com/item?id=50876124",
-   "source": "Hacker News",
-   "date": "2026.12.13"
   },
   {
    "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
@@ -59,12 +89,6 @@
    "title": "datasette-auth-atproto 0.1",
    "link": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
    "source": "Simon Willison",
-   "date": "2026.12.13"
-  },
-  {
-   "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
-   "link": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-   "source": "Hacker News",
    "date": "2026.12.13"
   },
   {
@@ -86,27 +110,15 @@
    "date": "2026.12.12"
   },
   {
-   "title": "GPT-6.3 Astra",
-   "link": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
-   "source": "Simon Willison",
+   "title": "The Diplomacy of Gratitude: Wartime Memory in North Korea–Vietnam Relations",
+   "link": "https://www.38north.org/2026/12/the-diplomacy-of-gratitude-wartime-memory-in-north-korea-vietnam-relations/",
+   "source": "38 North",
    "date": "2026.12.12"
   },
   {
-   "title": "datasette-graphql 3.2a0",
-   "link": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
-   "source": "Simon Willison",
-   "date": "2026.12.12"
-  },
-  {
-   "title": "Unpatched critical vulnerabilities in orjson",
-   "link": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
-   "source": "Simon Willison",
-   "date": "2026.12.11"
-  },
-  {
-   "title": "The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth",
-   "link": "https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth",
-   "source": "Hacker News",
+   "title": "North Korea’s Conventional Weapons Modernization: Implications for Its Nuclear Posture",
+   "link": "https://www.38north.org/2026/12/north-koreas-conventional-weapons-modernization-implications-for-its-nuclear-posture/",
+   "source": "38 North",
    "date": "2026.12.11"
   },
   {
@@ -114,6 +126,42 @@
    "link": "https://nonproliferation.org/we-shall-outlast-them-named-a-best-book-of-2026-by-financial-times-and-foreign-affairs/",
    "source": "CNS",
    "date": "2026.12.09"
+  },
+  {
+   "title": "North Korea Warms Up to China, but Broader Foreign Policy Alignment Remains Unclear",
+   "link": "https://www.38north.org/2026/12/north-korea-warms-up-to-china-but-broader-foreign-policy-alignment-remains-unclear/",
+   "source": "38 North",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "Bridging Friendship and Friction: The Strategic Complexities of North Korea-China Relations",
+   "link": "https://www.38north.org/2026/12/bridging-friendship-and-friction-the-strategic-complexities-of-north-korea-china-relations/",
+   "source": "38 North",
+   "date": "2026.12.04"
+  },
+  {
+   "title": "Quick Take: Kim Jong Un Doubles Down on North Korea’s Nuclear Status Ahead of China Trip",
+   "link": "https://www.38north.org/2026/12/quick-take-kim-jong-un-doubles-down-on-north-koreas-nuclear-status-ahead-of-china-trip/",
+   "source": "38 North",
+   "date": "2026.12.02"
+  },
+  {
+   "title": "Technology Companies Dominate Advertising at North Korean Football Matches",
+   "link": "https://www.38north.org/2026/11/tech-companies-dominate-advertising-at-north-korean-football-matches/",
+   "source": "38 North",
+   "date": "2026.11.24"
+  },
+  {
+   "title": "The Two Koreas Need a ‘Good Divorce’",
+   "link": "https://www.38north.org/2026/11/the-two-koreas-need-a-good-divorce/",
+   "source": "38 North",
+   "date": "2026.11.19"
+  },
+  {
+   "title": "North Korea Shows Off an AI Chatbot",
+   "link": "https://www.38north.org/2026/11/north-korea-shows-off-an-ai-chatbot/",
+   "source": "38 North",
+   "date": "2026.11.19"
   },
   {
    "title": "Nonproliferation Review Publishes New Journal Issue",
@@ -146,6 +194,36 @@
    "date": "2026.10.24"
   },
   {
+   "title": "What is Radiation?",
+   "link": "http://www.iaea.org/newscenter/news/what-is-radiation",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA Partnership with First Lady Melania Trump Initiative to Advance Nuclear Technology Education for Peaceful Purposes",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-partnership-with-first-lady-melania-trump-initiative-to-advance-nuclear-technology-education-for-peaceful-purposes",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "IAEA Safety Mission Sees Progress at Hungary’s Paks Nuclear Power Plant, Encourages Continued Improvement",
+   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-safety-mission-sees-progress-at-hungarys-paks-nuclear-power-plant-encourages-continued-improvement",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "Can Nuclear Science Help Flood-hit Nepal Find Clean Water?",
+   "link": "http://www.iaea.org/newscenter/multimedia/videos/can-nuclear-science-help-flood-hit-nepal-find-clean-water",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
+   "title": "Lebanon Makes Steady Progress in Cancer Control, Review Finds",
+   "link": "http://www.iaea.org/newscenter/news/lebanon-makes-steady-progress-in-cancer-control-review-finds",
+   "source": "IAEA",
+   "date": ""
+  },
+  {
    "title": "Japan’s ALPS-Treated Water Discharge Continues to Comply with International Safety Standards, IAEA Task Force Mission Confirms",
    "link": "http://www.iaea.org/newscenter/pressreleases/japans-alps-treated-water-discharge-continues-to-comply-with-international-safety-standards-iaea-task-force-mission-confirms",
    "source": "IAEA",
@@ -162,39 +240,7 @@
    "link": "http://www.iaea.org/newscenter/pressreleases/iaea-mission-to-indonesia-finds-sustained-commitment-to-strengthening-nuclear-security",
    "source": "IAEA",
    "date": ""
-  },
-  {
-   "title": "Update 379 – IAEA Director General Statement on Situation in Ukraine",
-   "link": "http://www.iaea.org/newscenter/pressreleases/update-379-iaea-director-general-statement-on-situation-in-ukraine",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "Young People Talk Nuclear Careers with the IAEA at UN Youth Townhall",
-   "link": "http://www.iaea.org/newscenter/news/young-people-talk-nuclear-careers-with-the-iaea-at-un-youth-townhall",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Concludes Operational Safety Review at France’s Saint-Laurent Nuclear Power Plant",
-   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-concludes-operational-safety-review-at-frances-saint-laurent-nuclear-power-plant",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "Update 378 – IAEA Director General Statement on Situation in Ukraine",
-   "link": "http://www.iaea.org/newscenter/pressreleases/update-378-iaea-director-general-statement-on-situation-in-ukraine",
-   "source": "IAEA",
-   "date": ""
-  },
-  {
-   "title": "IAEA Completes International Physical Protection Advisory Service Mission in Thailand",
-   "link": "http://www.iaea.org/newscenter/pressreleases/iaea-completes-international-physical-protection-advisory-service-mission-in-thailand",
-   "source": "IAEA",
-   "date": ""
   }
  ],
- "errors": [
-  "38 North: HTTPError"
- ]
+ "errors": []
 }
