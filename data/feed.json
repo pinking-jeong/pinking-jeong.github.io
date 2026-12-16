@@ -1,11 +1,95 @@
 {
- "updated": "2026.12.16 00:21",
+ "updated": "2026.12.16 18:28",
  "items": [
   {
-   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-   "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+   "title": "datasette 1.0a49",
+   "link": "https://simonwillison.net/2026/Dec/16/datasette/",
+   "source": "Simon Willison",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "I figured out how to handle cell phones in my classroom",
+   "link": "https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved",
    "source": "Hacker News",
-   "date": "2026.12.15"
+   "date": "2026.12.16"
+  },
+  {
+   "title": "We call upon Congress to protect open source and open-weight A.I.",
+   "link": "https://openintelligence.foundation/protect-open-models/",
+   "source": "Hacker News",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+   "link": "https://www.youtube.com/watch?v=1Lka-hNXP74",
+   "source": "Hacker News",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+   "link": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+   "source": "Simon Willison",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "datasette-agent-sandbox-sprites 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+   "source": "Simon Willison",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "datasette-agent-sandbox 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+   "source": "Simon Willison",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "datasette-secrets 0.3a1",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+   "source": "Simon Willison",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "Gemini Decision 2",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+   "source": "Hacker News",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "Privacy and Security Notice: Health100 Personal Health Records Privacy Policy",
+   "link": "https://www.health100.com/phr_privacy_policy",
+   "source": "Hacker News",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "OpenPilot 1.0",
+   "link": "https://blog.comma.ai/openpilot1.0/",
+   "source": "Hacker News",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+   "link": "https://news.ycombinator.com/item?id=50908326",
+   "source": "Hacker News",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "North Korea’s Push to Put Idle Money to Use",
+   "link": "https://www.38north.org/2026/12/north-koreas-push-to-put-idle-money-to-use/",
+   "source": "38 North",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "Researcher releases iOS zero-day after no response from Apple",
+   "link": "https://github.com/lostfnm/hotd0g",
+   "source": "Hacker News",
+   "date": "2026.12.16"
+  },
+  {
+   "title": "Ask HN: How do I stop getting dumber",
+   "link": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
+   "source": "Simon Willison",
+   "date": "2026.12.16"
   },
   {
    "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
@@ -20,78 +104,6 @@
    "date": "2026.12.15"
   },
   {
-   "title": "sqlite-utils 4.4",
-   "link": "https://simonwillison.net/2026/Dec/14/sqlite-utils/",
-   "source": "Simon Willison",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
-   "link": "https://github.com/ds-kimi/keytremor",
-   "source": "Hacker News",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "Technical Review at Oxide",
-   "link": "https://rfd.shared.oxide.computer/rfd/0801",
-   "source": "Hacker News",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "I got hacked and now treat local security with more care",
-   "link": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
-   "source": "Hacker News",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "Skydive",
-   "link": "https://openai.com/index/meet-skydive/",
-   "source": "Hacker News",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "Permission received from Arm to keep running this site",
-   "link": "https://arm.jonpalmisc.com/?date=20261214",
-   "source": "Hacker News",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "No home",
-   "link": "https://ethanmarcotte.com/wrote/no-home/",
-   "source": "Hacker News",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "I cut GTA Online loading times by 70% (2021)",
-   "link": "https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/",
-   "source": "Hacker News",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
-   "link": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
-   "source": "Simon Willison",
-   "date": "2026.12.14"
-  },
-  {
-   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
-   "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-   "source": "Simon Willison",
-   "date": "2026.12.14"
-  },
-  {
-   "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
-   "link": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
-   "source": "Simon Willison",
-   "date": "2026.12.13"
-  },
-  {
-   "title": "datasette-auth-atproto 0.1",
-   "link": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
-   "source": "Simon Willison",
-   "date": "2026.12.13"
-  },
-  {
    "title": "Happy Holidays and Happy New Year 2026",
    "link": "https://nonproliferation.org/happy-holidays-and-happy-new-year-2026/",
    "source": "CNS",
@@ -101,12 +113,6 @@
    "title": "Closing Pathways to the Bomb: Layered Verification, Irreversible Nuclear Disarmament, and the Problem of Nuclear Latency",
    "link": "https://nonproliferation.org/closing-pathways-to-the-bomb-layered-verification-irreversible-nuclear-disarmament-and-the-problem-of-nuclear-latency/",
    "source": "CNS",
-   "date": "2026.12.12"
-  },
-  {
-   "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
-   "link": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
-   "source": "Simon Willison",
    "date": "2026.12.12"
   },
   {
@@ -154,12 +160,6 @@
   {
    "title": "The Two Koreas Need a ‘Good Divorce’",
    "link": "https://www.38north.org/2026/11/the-two-koreas-need-a-good-divorce/",
-   "source": "38 North",
-   "date": "2026.11.19"
-  },
-  {
-   "title": "North Korea Shows Off an AI Chatbot",
-   "link": "https://www.38north.org/2026/11/north-korea-shows-off-an-ai-chatbot/",
    "source": "38 North",
    "date": "2026.11.19"
   },
