@@ -1,28 +1,82 @@
 {
- "updated": "2026.12.16 18:28",
+ "updated": "2026.12.17 10:45",
  "items": [
+  {
+   "title": "Datasette Enrichments (Datasette Advent Day 16)",
+   "link": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+   "source": "Simon Willison",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "I don't want your goddamn Claude output",
+   "link": "https://news.ycombinator.com/item?id=50927814",
+   "source": "Hacker News",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "datasette-enrichments 0.7a0",
+   "link": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+   "source": "Simon Willison",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "xkcd 3338: Internet Friends",
+   "link": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
+   "source": "Simon Willison",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "Own Your Phone Initiative",
+   "link": "https://www.ownyourphone.org/",
+   "source": "Hacker News",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
+   "link": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+   "source": "Hacker News",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "The end of Anna's Archive",
+   "link": "https://annas-archive.gl/",
+   "source": "Hacker News",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "California Brown Pelican",
+   "link": "https://simonwillison.net/2026/Dec/16/sighting-420517649/",
+   "source": "Simon Willison",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "AI undermines decades of research on effective problem solving",
+   "link": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+   "source": "Hacker News",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "Allstate has been attacked almost continuously by AI tools",
+   "link": "https://www.allstate.com/serviceupdate",
+   "source": "Hacker News",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "Gemini Titanium",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "source": "Hacker News",
+   "date": "2026.12.17"
+  },
+  {
+   "title": "Opensky – Open-source alternative to OpenAI Skydive",
+   "link": "https://github.com/saadkamal/opensky",
+   "source": "Hacker News",
+   "date": "2026.12.17"
+  },
   {
    "title": "datasette 1.0a49",
    "link": "https://simonwillison.net/2026/Dec/16/datasette/",
    "source": "Simon Willison",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "I figured out how to handle cell phones in my classroom",
-   "link": "https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved",
-   "source": "Hacker News",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "We call upon Congress to protect open source and open-weight A.I.",
-   "link": "https://openintelligence.foundation/protect-open-models/",
-   "source": "Hacker News",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
-   "link": "https://www.youtube.com/watch?v=1Lka-hNXP74",
-   "source": "Hacker News",
    "date": "2026.12.16"
   },
   {
@@ -44,64 +98,10 @@
    "date": "2026.12.16"
   },
   {
-   "title": "datasette-secrets 0.3a1",
-   "link": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
-   "source": "Simon Willison",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "Gemini Decision 2",
-   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-   "source": "Hacker News",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "Privacy and Security Notice: Health100 Personal Health Records Privacy Policy",
-   "link": "https://www.health100.com/phr_privacy_policy",
-   "source": "Hacker News",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "OpenPilot 1.0",
-   "link": "https://blog.comma.ai/openpilot1.0/",
-   "source": "Hacker News",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "Ask HN: Are you using your co-workers vibecoded tools?",
-   "link": "https://news.ycombinator.com/item?id=50908326",
-   "source": "Hacker News",
-   "date": "2026.12.16"
-  },
-  {
    "title": "North Korea’s Push to Put Idle Money to Use",
    "link": "https://www.38north.org/2026/12/north-koreas-push-to-put-idle-money-to-use/",
    "source": "38 North",
    "date": "2026.12.16"
-  },
-  {
-   "title": "Researcher releases iOS zero-day after no response from Apple",
-   "link": "https://github.com/lostfnm/hotd0g",
-   "source": "Hacker News",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "Ask HN: How do I stop getting dumber",
-   "link": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
-   "source": "Simon Willison",
-   "date": "2026.12.16"
-  },
-  {
-   "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
-   "link": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
-   "source": "Simon Willison",
-   "date": "2026.12.15"
-  },
-  {
-   "title": "Quoting Sarah Drasner",
-   "link": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
-   "source": "Simon Willison",
-   "date": "2026.12.15"
   },
   {
    "title": "Happy Holidays and Happy New Year 2026",
